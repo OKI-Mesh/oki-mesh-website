@@ -58,11 +58,11 @@ steps:
     time: "5 min"
     body: |
       You start on the **Public** channel. Anyone can read it, so keep private stuff in
-      direct messages. Add the regional channels, post a hello, then drop a note in our
+      direct messages. Add the OKI recommended channels, post a hello, then drop a note in our
       Discord so someone can confirm you're being heard.
     links:
-      - label: "Channel list"
-        url: "https://docs.okimesh.org/"
+      - label: "Recommended channels"
+        url: "https://docs.okimesh.org/books/oki-mesh-alliance/page/oki-recommended-channels"
       - label: "Join the Discord"
         url: "https://discord.okimesh.org"
 
@@ -81,7 +81,7 @@ next:
     url: "/coverage/"
     body: "See where the mesh reaches and where we need nodes."
   - title: "Full setup guide"
-    url: "https://docs.okimesh.org/"
+    url: "https://docs.okimesh.org/books/meshcore-I9o/page/getting-started-with-your-meshcore-companion"
     body: "Every app setting explained, step by step, on the wiki."
   - title: "Build a repeater"
     url: "https://discord.okimesh.org"
