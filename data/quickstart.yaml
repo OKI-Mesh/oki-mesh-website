@@ -1,5 +1,22 @@
 # Quick start checklist shown on /getting-started/.
 # Each step: title, time, body (markdown), optional warn / tip / settings / links.
+kit:
+  - icon: radio
+    name: "Companion radio"
+    note: "915 MHz, MeshCore-supported"
+  - icon: antenna
+    name: "Antenna"
+    note: "Usually in the box"
+  - icon: phone
+    name: "Phone"
+    note: "iOS or Android, Bluetooth on"
+  - icon: cable
+    name: "USB data cable"
+    note: "Not a charge-only one"
+  - icon: browser
+    name: "Chrome or Edge"
+    note: "On a computer, for flashing"
+
 steps:
   - title: "Pick a radio"
     time: "5 min"
