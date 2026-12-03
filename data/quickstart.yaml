@@ -1,0 +1,88 @@
+# Quick start checklist shown on /getting-started/.
+# Each step: title, time, body (markdown), optional warn / tip / settings / links.
+steps:
+  - title: "Pick a radio"
+    time: "5 min"
+    body: |
+      You need one **companion radio**: a small LoRa board that pairs with your phone
+      over Bluetooth. Buy the **915 MHz (US)** version. Good first picks:
+
+      - **Heltec T114**: cheap, low power, easy to flash.
+      - **Heltec V3**: cheap and easy, a classic first node.
+      - **Seeed T1000-E**: pocketable, card-sized, no assembly.
+      - **RAK WisBlock (RAK4631)**: low power, great if you'll build a solar node later.
+    tip: "Before you buy anything else, check that the board is listed on the MeshCore flasher."
+
+  - title: "Attach the antenna"
+    time: "1 min"
+    body: "Screw the antenna on **before** you plug in power, every single time."
+    warn: "Never power a LoRa radio without an antenna. It can damage the radio."
+
+  - title: "Flash Companion firmware"
+    time: "5 min"
+    body: |
+      Open the MeshCore web flasher in Chrome or Edge, pick your board, and choose
+      **Companion (Bluetooth)**. Not Repeater: repeaters are infrastructure, and we'll
+      help you with those later.
+    tip: "Flasher can't see your radio? Try another USB cable. Many cables only carry power."
+    links:
+      - label: "Open the flasher"
+        url: "https://flasher.meshcore.io"
+
+  - title: "Install the app & pair"
+    time: "3 min"
+    body: |
+      Install the **MeshCore** app on your phone and connect to your radio over Bluetooth.
+      Radios without a screen usually use the PIN **123456**.
+    links:
+      - label: "Get the app"
+        url: "https://meshcore.io"
+
+  - title: "Dial in OKI Mesh settings"
+    time: "2 min"
+    body: "In the app's radio settings, match the rest of the tri-state mesh:"
+    settings:
+      - label: "Preset"
+        value: "USA/Canada (Recommended)"
+      - label: "Byte count"
+        value: "2 bytes"
+    warn: "If these don't match, you won't hear your neighbors and they won't hear you."
+
+  - title: "Name yourself & send an advert"
+    time: "1 min"
+    body: |
+      Set a display name (other users see it), then tap **Advert**. Your radio stays
+      invisible on the mesh until you advertise it.
+
+  - title: "Join channels & say hello"
+    time: "5 min"
+    body: |
+      You start on the **Public** channel. Anyone can read it, so keep private stuff in
+      direct messages. Add the regional channels, post a hello, then drop a note in our
+      Discord so someone can confirm you're being heard.
+    links:
+      - label: "Channel list"
+        url: "https://docs.okimesh.org/"
+      - label: "Join the Discord"
+        url: "https://discord.okimesh.org"
+
+trouble:
+  - q: "I can see the mesh, but nobody hears me"
+    a: "The most common beginner problem. Repeaters transmit louder than your handheld. Move up and out: a window, upstairs, or outside. Upgrading the stock antenna is the single biggest improvement."
+  - q: "I don't see any messages at all"
+    a: "Re-check step 5. A wrong preset or byte count puts you on a different mesh from everyone else."
+  - q: "Messages send but never show as delivered"
+    a: "No repeater can hear you from that spot. Check the coverage map, then try somewhere higher."
+  - q: "The app won't pair"
+    a: "Toggle Bluetooth, restart the app, and use PIN 123456 on screenless radios. Rebooting the phone fixes a surprising number of pairing problems."
+
+next:
+  - title: "Coverage map"
+    url: "/coverage/"
+    body: "See where the mesh reaches and where we need nodes."
+  - title: "Full setup guide"
+    url: "https://docs.okimesh.org/"
+    body: "Every app setting explained, step by step, on the wiki."
+  - title: "Build a repeater"
+    url: "https://discord.okimesh.org"
+    body: "Got a high spot? Talk to us before you put one up."

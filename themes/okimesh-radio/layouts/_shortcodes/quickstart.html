@@ -1,0 +1,151 @@
+{{/* Interactive quick start checklist, driven by data/quickstart.yaml */}}
+{{ $qs := site.Data.quickstart }}
+{{ $total := len $qs.steps }}
+<div class="not-prose" id="quickstart" data-total="{{ $total }}">
+
+  {{/* Progress header (sticks under the nav while scrolling) */}}
+  <div class="sticky top-14 z-20 bg-bg/90 backdrop-blur border border-border px-5 py-4 mb-8">
+    <div class="flex items-center justify-between font-mono text-xs tracking-[0.16em] uppercase mb-3">
+      <span class="text-signal">Quick start · ~25 min</span>
+      <span class="text-muted"><span data-qs-count>0</span>/{{ $total }} done</span>
+    </div>
+    <div class="h-1.5 bg-surface overflow-hidden">
+      <div data-qs-bar class="h-full w-0 bg-signal shadow-[0_0_12px_var(--color-signal)] transition-[width] duration-500"></div>
+    </div>
+  </div>
+
+  {{/* Steps */}}
+  <ol class="relative border-l border-border ml-5 space-y-6">
+    {{ range $i, $s := $qs.steps }}
+    {{ $n := add $i 1 }}
+    <li class="relative pl-9" data-qs-step="{{ $n }}">
+
+      <button type="button" data-qs-toggle aria-pressed="false" aria-label="Mark step {{ $n }} done"
+        class="absolute -left-5 top-4 w-10 h-10 rounded-full border-2 border-border-bright bg-bg font-mono text-sm text-signal flex items-center justify-center transition-colors hover:border-signal cursor-pointer">
+        <span data-qs-num>{{ printf "%02d" $n }}</span>
+        <svg data-qs-check class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+      </button>
+
+      <div data-qs-card class="border border-border bg-bg-2 p-5 sm:p-6 transition-opacity">
+        <div class="flex items-baseline justify-between gap-4 mb-3">
+          <h3 class="text-xl font-semibold text-text">{{ $s.title }}</h3>
+          <span class="font-mono text-[0.7rem] text-faint whitespace-nowrap">⏱ {{ $s.time }}</span>
+        </div>
+
+        <div class="prose max-w-none [&_ul]:list-disc [&_ul]:my-2 [&_p]:my-2">
+          {{ $s.body | markdownify }}
+        </div>
+
+        {{ with $s.settings }}
+        <div class="mt-4 border border-border-bright bg-bg">
+          {{ range . }}
+          <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-border last:border-b-0">
+            <span class="font-mono text-xs uppercase tracking-[0.12em] text-faint">{{ .label }}</span>
+            <button type="button" data-qs-copy="{{ .value }}" title="Copy"
+              class="font-mono text-sm text-signal hover:text-text cursor-pointer">{{ .value }} <span class="text-faint text-xs">⧉</span></button>
+          </div>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        {{ with $s.warn }}
+        <p class="mt-4 border-l-2 border-amber bg-amber/10 px-4 py-2 text-sm text-text"><span class="font-mono text-amber text-xs uppercase tracking-wider mr-2">Warning</span>{{ . }}</p>
+        {{ end }}
+        {{ with $s.tip }}
+        <p class="mt-4 border-l-2 border-signal bg-signal/5 px-4 py-2 text-sm text-muted"><span class="font-mono text-signal text-xs uppercase tracking-wider mr-2">Tip</span>{{ . }}</p>
+        {{ end }}
+
+        {{ with $s.links }}
+        <div class="mt-5 flex flex-wrap gap-3">
+          {{ range . }}
+          <a href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener"{{ end }}
+            class="font-mono text-xs uppercase tracking-[0.12em] border border-border-bright px-4 py-2 text-signal hover:bg-signal hover:text-on-signal transition-colors">{{ .label }} →</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+
+  {{/* Done banner */}}
+  <div data-qs-done class="hidden mt-8 border border-signal bg-signal/10 p-6 text-center">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-signal mb-2">Signal acquired</p>
+    <p class="text-2xl font-semibold text-text">You're on the mesh. Welcome to OKI Mesh.</p>
+  </div>
+
+  {{/* Troubleshooting */}}
+  <h2 class="mt-16 mb-5 font-mono text-xs tracking-[0.18em] uppercase text-signal flex items-center gap-4"><span>Stuck?</span><span class="flex-1 h-px bg-border"></span></h2>
+  <div class="border border-border border-b-0">
+    {{ range $qs.trouble }}
+    <details class="group border-b border-border">
+      <summary class="cursor-pointer list-none flex items-center justify-between gap-4 px-5 py-4 hover:bg-surface">
+        <span class="font-semibold text-text">{{ .q }}</span>
+        <span class="font-mono text-signal transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <p class="px-5 pb-5 text-muted text-sm">{{ .a }}</p>
+    </details>
+    {{ end }}
+  </div>
+
+  {{/* Next steps */}}
+  <h2 class="mt-16 mb-5 font-mono text-xs tracking-[0.18em] uppercase text-signal flex items-center gap-4"><span>Level up</span><span class="flex-1 h-px bg-border"></span></h2>
+  <div class="grid gap-4 sm:grid-cols-3">
+    {{ range $qs.next }}
+    <a href="{{ .url }}" class="group border border-border bg-bg-2 p-5 hover:border-border-bright hover:bg-surface transition-colors">
+      <span class="block text-lg font-semibold text-text mb-1">{{ .title }}</span>
+      <span class="block text-sm text-muted">{{ .body }}</span>
+      <span class="block font-mono text-xs text-faint group-hover:text-signal mt-3">GO →</span>
+    </a>
+    {{ end }}
+  </div>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('quickstart');
+  if (!root) return;
+  const KEY = 'okimesh-quickstart';
+  const total = +root.dataset.total;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+  const render = () => {
+    root.querySelectorAll('[data-qs-step]').forEach(li => {
+      const on = done.includes(li.dataset.qsStep);
+      const btn = li.querySelector('[data-qs-toggle]');
+      btn.setAttribute('aria-pressed', on);
+      btn.classList.toggle('bg-signal', on);
+      btn.classList.toggle('text-on-signal', on);
+      btn.classList.toggle('border-signal', on);
+      btn.classList.toggle('text-signal', !on);
+      btn.classList.toggle('border-border-bright', !on);
+      li.querySelector('[data-qs-num]').classList.toggle('hidden', on);
+      li.querySelector('[data-qs-check]').classList.toggle('hidden', !on);
+      li.querySelector('[data-qs-card]').classList.toggle('opacity-60', on);
+    });
+    root.querySelector('[data-qs-count]').textContent = done.length;
+    root.querySelector('[data-qs-bar]').style.width = (done.length / total * 100) + '%';
+    root.querySelector('[data-qs-done]').classList.toggle('hidden', done.length < total);
+  };
+
+  root.addEventListener('click', e => {
+    const t = e.target.closest('[data-qs-toggle]');
+    if (t) {
+      const n = t.closest('[data-qs-step]').dataset.qsStep;
+      done = done.includes(n) ? done.filter(x => x !== n) : [...done, n];
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+      render();
+      return;
+    }
+    const c = e.target.closest('[data-qs-copy]');
+    if (c && navigator.clipboard) {
+      navigator.clipboard.writeText(c.dataset.qsCopy).then(() => {
+        const old = c.innerHTML; c.textContent = 'Copied ✓';
+        setTimeout(() => { c.innerHTML = old; }, 1200);
+      }).catch(() => {});
+    }
+  });
+  render();
+})();
+</script>
