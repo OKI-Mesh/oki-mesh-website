@@ -1,16 +1,6 @@
 ---
 title: "Coverage"
-eyebrow: "Where we reach"
-description: "Current node and repeater coverage across the Tri-State."
+description: "Where the OKI Mesh reaches today across Ohio, Kentucky and Indiana, how to read the coverage map, and how to host a repeater."
+layout: "coverage"
+ogImage: "images/map-the-mesh/og-map-the-mesh.jpg"
 ---
-
-Coverage grows every week as members put up nodes. The map below shows current
-repeaters and known coverage across Indiana, Ohio, and Kentucky.
-
-{{< map type="meshmapper">}}
-
-**Help fill in this map.** Every square comes from someone driving around with a
-radio. [Start wardriving →](/map-the-mesh/)
-
-**Want to fill a gap?** High spots — water towers, ridgelines, tall rooftops —
-make the biggest difference. Reach out if you can host a repeater.

@@ -1,0 +1,50 @@
+# Content for /coverage/. Layout: themes/okimesh-radio/layouts/coverage.html
+
+hero:
+  eyebrow: "COVERAGE // WHERE WE REACH"
+  headline_pre: "Where the mesh"
+  headline_accent: "reaches today."
+  lede: "Every square on this map is a real test from a member's radio. Green is solid coverage. Red is where the next repeater should go, and where you can help."
+  facts: "LIVE FROM MESHMAPPER · OH / KY / IN · 910.525 MHz"
+
+maps:
+  - name: "Coverage map"
+    tool: "MeshMapper"
+    url_param: "meshmapper"
+    text: "Where messages actually get through, built from members' drives. Use it to see if the mesh reaches your area."
+  - name: "Network view"
+    tool: "CoreScope"
+    url: "/networkview/"
+    text: "Live nodes, repeaters and packets as they happen. Use it to see who's on the air right now."
+
+host:
+  title: "Got a high spot? Host a repeater."
+  lede: "One repeater in the right place can turn a whole stretch of red into green. The best sites are high, with a clear view in many directions."
+  sites:
+    - title: "Water towers & tall buildings"
+      text: "Height beats everything. If you know who manages one, ask."
+    - title: "Ridgelines & hilltops"
+      text: "Natural height with a view over the valleys below."
+    - title: "Silos, barns & farm towers"
+      text: "Common across the region and often the tallest thing for miles."
+    - title: "Rooftops with a clear view"
+      text: "A home or business roof can cover a neighborhood."
+  needs:
+    - "A small weatherproof box with a radio and antenna"
+    - "Power, or a small solar panel and battery"
+    - "No internet connection needed"
+  steps:
+    - title: "Check the map"
+      text: "Look for red or empty squares near your site. That's where a repeater helps most."
+    - title: "Tell us about the site"
+      text: "Post in Discord with the area, height, how far you can see, whether there's power, and what's around it."
+    - title: "Plan it together"
+      text: "Hardware is up to whoever installs it. The community will help you pick gear and settings that fit the network."
+
+cta:
+  title: "Fill in the map."
+  body: "Drive it, host it, or just tell us where coverage is missing. Every bit helps."
+  primary: "JOIN THE CHAT →"
+  primary_url: "https://discord.okimesh.org"
+  secondary: "MAP THE MESH"
+  secondary_url: "/map-the-mesh/"

@@ -1,0 +1,153 @@
+{{ define "main" }}
+{{ $d := hugo.Data.coverage }}
+{{ $w := hugo.Data.wardrive }}
+{{ $mm := index site.Params.maps "meshmapper" }}
+
+{{/* ---------- HERO ---------- */}}
+<section class="relative overflow-hidden border-b border-border">
+  <div class="absolute inset-0 opacity-[.35] pointer-events-none"
+    style="background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);"></div>
+  <div class="wrap relative py-[clamp(48px,8vw,104px)]">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-5">{{ $d.hero.eyebrow }}</p>
+        <h1 class="text-[clamp(2.6rem,6.2vw,5rem)] font-bold leading-[0.96] tracking-tight mb-6">
+          {{ $d.hero.headline_pre }}
+          <span class="block text-signal">{{ $d.hero.headline_accent }}</span>
+        </h1>
+        <p class="text-muted text-lg max-w-[50ch] mb-8">{{ $d.hero.lede }}</p>
+        <div class="flex flex-wrap border border-border w-fit">
+          <a href="#live" class="btn btn-primary">SEE THE LIVE MAP ↓</a>
+          <a href="#host" class="btn btn-secondary">HOST A REPEATER</a>
+        </div>
+        <p class="font-mono text-[0.7rem] text-faint tracking-[0.14em] mt-6">{{ $d.hero.facts }}</p>
+      </div>
+      <figure class="relative border border-border bg-bg-2">
+        <div class="flex items-center justify-between px-3 py-2 border-b border-border font-mono text-[0.66rem] tracking-[0.16em]">
+          <span class="text-faint"><b class="text-signal">● MESHMAPPER</b> // OKI REGION</span>
+          <a href="{{ $mm }}" target="_blank" rel="noopener" class="text-muted hover:text-signal">OPEN →</a>
+        </div>
+        <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" width="1600" height="713"
+          alt="MeshMapper coverage across Ohio, Kentucky and Indiana: thousands of green, cyan and red squares along the roads people have driven, densest around Dayton, Cincinnati and Indianapolis"
+          class="block w-full aspect-[4/3] object-cover object-[48%_55%]" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- LIVE MAP ---------- */}}
+<section class="section" id="live">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>01 · LIVE MAP<span class="rule"></span><span class="tag">MESHMAPPER</span></div>
+    <div class="border border-border">
+      <div class="flex items-center justify-between px-3 py-2 bg-bg-2 border-b border-border font-mono text-xs">
+        <span class="text-faint"><span class="text-signal">●</span> MESHMAPPER · OKI REGION · LIVE</span>
+        <a href="{{ $mm }}" target="_blank" rel="noopener" class="text-muted hover:text-signal transition-colors">OPEN FULL MAP →</a>
+      </div>
+      <div class="w-full h-[72vh] min-h-[440px] max-h-[820px]">
+        <iframe src="{{ $mm }}" title="OKI Mesh coverage map on MeshMapper" loading="lazy" class="w-full h-full border-0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border">
+      {{ range $i, $m := $d.maps }}
+      {{ $url := $m.url }}{{ with $m.url_param }}{{ $url = index site.Params.maps . }}{{ end }}
+      <a href="{{ $url | relURL }}" {{ if hasPrefix $url "http" }}target="_blank" rel="noopener"{{ end }}
+        class="group bg-bg-2 p-6 hover:bg-surface transition-colors">
+        <p class="font-mono text-xs tracking-[0.16em] {{ if eq $i 0 }}text-signal{{ else }}text-faint{{ end }} mb-2">{{ $m.tool | upper }}{{ if eq $i 0 }} · YOU'RE HERE{{ end }}</p>
+        <p class="text-xl font-semibold mb-2">{{ $m.name }}</p>
+        <p class="text-muted text-sm">{{ $m.text }}</p>
+        <p class="font-mono text-xs text-faint group-hover:text-signal mt-4">OPEN →</p>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ---------- READ THE MAP ---------- */}}
+<section class="section bg-surface/40 border-y border-border">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>02 · READ THE MAP<span class="rule"></span><span class="tag">6 COLORS</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-10 items-center">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">What the squares mean.</h2>
+        <p class="text-muted mb-6">Each square shows the best result anyone has gotten there. <a href="{{ "map-the-mesh/#decoder" | relURL }}" class="text-signal underline underline-offset-2">Try the explainer</a> to see how one ping becomes a color.</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
+          {{ range $w.squares }}
+          <li class="flex gap-3 items-start bg-bg-2 p-3">
+            <span class="mt-0.5 w-5 h-5 shrink-0 rounded-[3px] ring-1 ring-black/30" style="background: {{ .color | safeCSS }}"></span>
+            <span class="min-w-0">
+              <span class="block font-semibold leading-tight">{{ .name }}</span>
+              <span class="block text-[0.82rem] text-muted leading-snug mt-0.5">{{ .text }}</span>
+            </span>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      <figure class="border border-border bg-bg-2">
+        <img src="{{ "images/map-the-mesh/batesville-squares.webp" | relURL }}" width="1000" height="680" loading="lazy"
+          alt="Close-up of coverage squares around Batesville, Indiana: solid green in town and along I-74, with cyan, orange, purple and red squares on the rural roads"
+          class="block w-full h-auto" />
+        <figcaption class="px-4 py-3 border-t border-border text-sm text-muted">Around Batesville, IN: solid green in town and along I-74. The red back roads show where the next repeater should go.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- HOST A REPEATER ---------- */}}
+<section class="section" id="host">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>03 · HOST A REPEATER<span class="rule"></span><span class="tag">HIGH SPOTS WANTED</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10 mb-10">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">{{ $d.host.title }}</h2>
+        <p class="text-muted mb-6">{{ $d.host.lede }}</p>
+        <p class="font-mono text-xs text-signal tracking-[0.16em] mb-3">WHAT IT TAKES</p>
+        <ul class="grid gap-2">
+          {{ range $d.host.needs }}
+          <li class="flex gap-3 text-muted"><span class="text-signal font-mono">✓</span>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border self-start">
+        {{ range $i, $s := $d.host.sites }}
+        <div class="bg-bg-2 p-6">
+          <p class="font-mono text-xs text-signal tracking-[0.16em] mb-3">SITE {{ printf "%02d" (add $i 1) }}</p>
+          <h3 class="text-lg font-semibold mb-2">{{ $s.title }}</h3>
+          <p class="text-muted text-sm">{{ $s.text }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <ol class="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
+      {{ range $i, $s := $d.host.steps }}
+      <li class="bg-bg-2 p-6">
+        <span class="w-11 h-11 rounded-full border-2 border-signal font-mono text-signal flex items-center justify-center mb-4">{{ printf "%02d" (add $i 1) }}</span>
+        <h3 class="text-xl font-semibold mb-2">{{ $s.title }}</h3>
+        <p class="text-muted">{{ $s.text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    <p class="mt-5 text-sm text-muted">Found a box with an antenna on your property? <a href="{{ "faq/#found-a-node" | relURL }}" class="text-signal underline underline-offset-2">Here's what it is</a>. More in the <a href="{{ "faq/#host-repeater" | relURL }}" class="text-signal underline underline-offset-2">FAQ</a>.</p>
+  </div>
+</section>
+
+{{/* ---------- CTA ---------- */}}
+<section class="py-[clamp(56px,9vw,98px)]" id="join">
+  <div class="wrap">
+    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-bg overflow-hidden">
+      <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" alt="" aria-hidden="true" loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover object-[55%_55%] opacity-35 pointer-events-none" />
+      <div class="absolute inset-0 bg-linear-to-r from-bg via-bg/85 to-bg/30 pointer-events-none"></div>
+      <span class="absolute top-3 right-4 font-mono text-[0.7rem] text-signal tracking-widest">● TX</span>
+      <h2 class="relative text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch]">{{ $d.cta.title }}</h2>
+      <p class="relative text-muted max-w-[52ch] mb-7">{{ $d.cta.body }}</p>
+      <div class="relative flex flex-wrap border border-border w-fit">
+        <a href="{{ $d.cta.primary_url }}" target="_blank" rel="noopener" class="btn btn-primary">{{ $d.cta.primary }}</a>
+        <a href="{{ $d.cta.secondary_url | relURL }}" class="btn btn-secondary">{{ $d.cta.secondary }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
