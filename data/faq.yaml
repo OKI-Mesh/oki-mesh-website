@@ -172,8 +172,12 @@ categories:
           Yes please! High spots with a clear view in many directions are gold: rooftops, towers,
           silos, tall buildings and hilltops. A repeater is small, quiet and can run on its own
           solar power. Reach out in [Discord](https://discord.okimesh.org) and we'll help plan
-          the install. Our partner
-          [Indiana Mesh Alliance](https://indianamesh.org) provides repeater hardware.
+          the install.
+
+          **What about hardware?** That's up to whoever installs the repeater. When in doubt,
+          ask in [Discord](https://discord.okimesh.org) for recommendations, and tell us as much
+          as you can about the site: location, height, how far you can see, whether there's
+          power, and what's around it. The more we know, the better the advice.
 
       - id: interference
         q: "Will a repeater interfere with my Wi-Fi, TV or other radios?"
