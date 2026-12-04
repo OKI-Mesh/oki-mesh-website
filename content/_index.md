@@ -17,7 +17,7 @@ education, experimentation, and collaborative volunteerism.
 
 {{< /block >}}
 
-{{< cards id="start" label="01 · START HERE" tag="3 ENTRIES" >}}
+{{< cards id="start" label="01 · START HERE" tag="4 ENTRIES" >}}
 {{< card id="0x01" title="How mesh works" url="/getting-started/" more="LEARN" >}}
 LoRa, hops, and why coverage grows as people join — no infrastructure required.
 {{< /card >}}
@@ -26,6 +26,9 @@ Pick hardware, flash MeshCore, and dial in the tri-state channel settings.
 {{< /card >}}
 {{< card id="0x03" title="Coverage map" url="/coverage/" more="MAP" >}}
 Where the mesh reaches today and which ridgelines we still need filled.
+{{< /card >}}
+{{< card id="0x04" title="Map the mesh" url="/map-the-mesh/" more="WARDRIVE" >}}
+Leave your radio on while you drive. The MeshMapper app turns every trip into coverage data.
 {{< /card >}}
 {{< /cards >}}
 
