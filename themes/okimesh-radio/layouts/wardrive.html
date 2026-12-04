@@ -126,6 +126,17 @@
       </div>
       {{ end }}
     </div>
+
+    <figure class="mt-10 border border-border bg-bg-2">
+      <div class="flex items-center justify-between gap-4 px-4 py-2 border-b border-border font-mono text-xs">
+        <span class="text-faint"><span class="text-signal">●</span> THE OKI MAP TODAY</span>
+        <a href="{{ $map }}" target="_blank" rel="noopener" class="text-muted hover:text-signal transition-colors">OPEN LIVE MAP →</a>
+      </div>
+      <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" width="1600" height="713" loading="lazy"
+        alt="MeshMapper coverage across Ohio, Kentucky and Indiana: thousands of green, cyan and red squares along the roads people have driven, densest around Dayton, Cincinnati and Indianapolis"
+        class="block w-full h-auto" />
+      <figcaption class="px-4 py-3 border-t border-border text-sm text-muted">Every square is a drive someone already made. The red roads are the gaps we can fix next.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -177,6 +188,14 @@
     <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-border border border-border">
       {{ range $i, $s := $d.steps }}
       <li class="bg-bg-2 p-6 flex flex-col">
+        {{ with $s.img }}
+        <figure class="-mx-6 -mt-6 mb-6 bg-bg border-b border-border pt-6 px-6 overflow-hidden">
+          <img src="{{ printf "images/map-the-mesh/%s.webp" . | relURL }}" alt="{{ $s.alt }}" loading="lazy"
+            class="block mx-auto w-full max-w-[260px] h-[340px] object-cover {{ if eq $s.pos "bottom" }}object-bottom{{ else }}object-top{{ end }} rounded-t-[22px] border border-b-0 border-border-bright shadow-[0_-8px_40px_-16px_var(--color-signal)]" />
+          <figcaption class="sr-only">{{ $s.caption }}</figcaption>
+        </figure>
+        <p class="font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint -mt-3 mb-4">{{ $s.caption }}</p>
+        {{ end }}
         <div class="flex items-center justify-between mb-5">
           <span class="w-11 h-11 rounded-full border-2 border-signal font-mono text-signal flex items-center justify-center">{{ printf "%02d" (add $i 1) }}</span>
           <span class="font-mono text-[0.7rem] text-faint">⏱ {{ $s.time }}</span>
@@ -217,6 +236,12 @@
           </li>
           {{ end }}
         </ul>
+        <figure class="mt-6 border border-border bg-bg-2">
+          <img src="{{ "images/map-the-mesh/batesville-squares.webp" | relURL }}" width="1000" height="680" loading="lazy"
+            alt="Close-up of coverage squares around Batesville, Indiana: solid green in town and along I-74, with cyan, orange, purple and red squares on the rural roads"
+            class="block w-full h-auto" />
+          <figcaption class="px-3 py-2 border-t border-border text-sm text-muted">Up close around Batesville, IN: solid green in town and along I-74, mixed results on the back roads.</figcaption>
+        </figure>
       </div>
       <div class="border border-border lg:sticky lg:top-20">
         <div class="flex items-center justify-between px-3 py-2 bg-bg-2 border-b border-border font-mono text-xs">
@@ -267,6 +292,23 @@
         {{ end }}
       </div>
     </div>
+    {{ with $d.settings_shots }}
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 items-center">
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-3">RECOMMENDED SETTINGS</p>
+        <p class="text-muted">In MeshMapper, open <b class="text-text">Settings → Wardriving</b> and match these. Leave <b class="text-text">Broadcast My Coordinates</b> off; when it's on, your real GPS position goes out over the air.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4 sm:gap-6">
+        {{ range . }}
+        <figure>
+          <img src="{{ printf "images/map-the-mesh/%s.webp" .img | relURL }}" alt="{{ .alt }}" loading="lazy"
+            class="block w-full h-auto rounded-[18px] border border-border-bright" />
+          <figcaption class="mt-2 font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint text-center">{{ .caption }}</figcaption>
+        </figure>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
   </div>
 </section>
 
@@ -274,7 +316,8 @@
 <section class="section">
   <div class="wrap">
     <div class="seclabel"><span class="rule"></span>07 · QUESTIONS<span class="rule"></span><span class="tag">{{ len $d.faq }} ANSWERS</span></div>
-    <div class="max-w-[820px] border border-border border-b-0">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,820px)_1fr] gap-10 items-start">
+    <div class="border border-border border-b-0">
       {{ range $d.faq }}
       <details class="wd-faq group border-b border-border bg-bg-2">
         <summary class="list-none cursor-pointer flex items-center justify-between gap-6 px-5 py-4 hover:bg-surface">
@@ -284,6 +327,13 @@
         <div class="px-5 pb-5 text-muted [&_strong]:text-text">{{ .a | markdownify }}</div>
       </details>
       {{ end }}
+    </div>
+    <figure class="hidden lg:block max-w-[300px] justify-self-center">
+      <img src="{{ "images/map-the-mesh/app-anonymous.webp" | relURL }}" loading="lazy"
+        alt="MeshMapper's Enable Anonymous Mode prompt: it renames your radio to Anonymous and hides you from the leaderboard, but your pings are still recorded against your public key"
+        class="block w-full h-auto rounded-[18px] border border-border-bright" />
+      <figcaption class="mt-2 font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint text-center">Anonymous hides your name, not your device</figcaption>
+    </figure>
     </div>
     <p class="mt-5 text-sm text-muted">More in the <a class="text-signal underline underline-offset-2" href="https://docs.okimesh.org/books/oki-mesh-alliance/page/using-meshmappernet" target="_blank" rel="noopener">Using MeshMapper.net</a> guide and the <a class="text-signal underline underline-offset-2" href="/faq/">OKI Mesh FAQ</a>.</p>
   </div>

@@ -29,21 +29,34 @@ steps:
   - title: "Get the app"
     time: "2 min"
     body: "Install **MeshMapper** on Android or iPhone. Allow location while using the app."
+    img: "app-scan"
+    alt: "MeshMapper's Connect tab listing two nearby MeshCore radios with their signal strength"
+    caption: "Open it and nearby radios show up"
     links:
       - label: "MeshMapper setup guide"
         url: "https://wiki.meshmapper.net/app_getting_started/"
   - title: "Connect your radio"
     time: "1 min"
     body: "Open the **Connect** tab, tap **Scan**, and pick your companion. The app sets up the **#wardriving** channel for you. No radio yet? Start with our quick start."
+    img: "app-connected"
+    alt: "MeshMapper connected to a Heltec V3 on 910.525 MHz, 62.5 kHz, SF7, CR5, region OKIMESH"
+    caption: "Connected: OKI region, 910.525 MHz"
     links:
       - label: "Get on the mesh"
         url: "/getting-started/"
   - title: "Set your antenna"
     time: "10 sec"
-    body: "On the **Map** tab, set **External Antenna** to **Yes** for a roof or window antenna, or **No** if the radio rides inside the car."
-  - title: "Choose Hybrid and drive"
+    body: "On the **Map** tab, open **Controls** and set **Antenna** to **External** for a roof or window antenna, or **Internal** if the radio rides inside the car."
+    img: "app-controls"
+    alt: "MeshMapper Map tab with the Controls panel: Antenna Internal or External, Send Ping, Hybrid Mode, Passive Mode and Trace Mode"
+    caption: "Controls: antenna switch and mode buttons"
+    pos: "bottom"
+  - title: "Tap Hybrid and drive"
     time: "Every drive"
-    body: "Pick **Hybrid** mode, then go about your day. Your commute does the mapping. Results show up on the map in near real time."
+    body: "In **Controls**, tap **Hybrid Mode**, then go about your day. Your commute does the mapping. Results show up on the map in near real time."
+    img: "app-session"
+    alt: "A real wardriving session out of Batesville, Indiana: 74 pings that go from green and cyan near town to a run of red dead-zone pings heading south"
+    caption: "A real drive: green near town, red where we need repeaters"
     links:
       - label: "Full wardriving guide"
         url: "https://docs.okimesh.org/books/oki-mesh-alliance/page/start-war-driving"
@@ -82,7 +95,7 @@ etiquette:
 
 faq:
   - q: "Does wardriving share my location?"
-    a: "Your GPS position goes to MeshMapper over your phone's data connection, not over the radio. **Broadcast My Coordinates** is off by default; leave it off. Turn on **Anonymous Mode** to stay off the public leaderboard."
+    a: "Your GPS position goes to MeshMapper over your phone's data connection, not over the radio. **Broadcast My Coordinates** is off by default; leave it off, or your real GPS is sent on the air. **Anonymous Mode** renames your radio to \"Anonymous\" and keeps you off the public leaderboard. It hides your name, not your device: your pings are still recorded against your radio's public key."
   - q: "Will it slow down the mesh?"
     a: "Not when it's set up right. Hybrid mode, Smart Pinging, and Auto-Stop keep traffic low. Please don't use the legacy Active mode unless asked."
   - q: "Do I need a special antenna?"
@@ -91,6 +104,15 @@ faq:
     a: "That's useful data. Red squares show us where a repeater would help. Keep driving, and double-check your radio uses the OKI preset."
   - q: "Where can I see how I'm doing?"
     a: "Open the map and choose **Region → Leaderboard**. It ranks OKI's top wardrivers and updates once a day."
+
+# Real screenshots shown beside the etiquette rules.
+settings_shots:
+  - img: "app-settings-privacy"
+    alt: "Wardriving settings: Anonymous Mode and Broadcast My Coordinates off, 30-second auto-ping, 25 m minimum distance, Smart Pinging on"
+    caption: "Privacy off, Smart Pinging on"
+  - img: "app-settings-autostop"
+    alt: "More wardriving settings: Delay only flood pings on, Show Deferred Markers on, Auto-Stop After Idle on"
+    caption: "Auto-Stop After Idle on"
 
 cta:
   title: "Fill in the map."
