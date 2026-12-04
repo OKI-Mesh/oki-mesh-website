@@ -71,14 +71,17 @@ squares:
 
 modes:
   - name: "Hybrid"
+    icon: "hybrid"
     tag: "RECOMMENDED"
     text: "Alternates a discovery request with a #wardriving ping, using about half the channel traffic of the old Active mode."
     best: "Everyday wardriving"
   - name: "Passive"
+    icon: "passive"
     tag: "ZERO FLOOD"
     text: "Quiet zero-hop discovery every 30 seconds. Adds no flood traffic, and works even when the zone is full."
     best: "Finding nearby repeaters"
   - name: "Trace"
+    icon: "trace"
     tag: "ONE LINK"
     text: "Traces a single repeater by ID and logs signal both ways."
     best: "Aiming an antenna"
@@ -104,6 +107,52 @@ faq:
     a: "That's useful data. Red squares show us where a repeater would help. Keep driving, and double-check your radio uses the OKI preset."
   - q: "Where can I see how I'm doing?"
     a: "Open the map and choose **Region → Leaderboard**. It ranks OKI's top wardrivers and updates once a day."
+
+# Pre-drive checklist under the steps (ticks are saved in the visitor's browser).
+checklist:
+  - "Radio charged, or powered from the car"
+  - "Antenna attached before power-on"
+  - "MeshMapper connected, region shows OKIMESH"
+  - "Antenna set to Internal or External in Controls"
+  - "Smart Pinging and Auto-Stop After Idle on"
+  - "Broadcast My Coordinates off"
+  - "Hybrid Mode tapped, then phone mounted and hands off"
+
+# Interactive "what color will my square be?" walk-through.
+# Each step asks a question; each answer goes to another step or ends on a square code.
+explainer:
+  start: "send"
+  steps:
+    send:
+      q: "Did your radio send anything?"
+      a:
+        - { label: "Yes, a #wardriving ping", go: "echo" }
+        - { label: "Yes, a discovery request", go: "disc" }
+        - { label: "No, just listening", go: "listen" }
+    echo:
+      q: "Did your radio hear a repeater repeat your ping back?"
+      a:
+        - { label: "Yes, I heard the echo", end: "BIDIR" }
+        - { label: "No echo", go: "observer" }
+    observer:
+      q: "Did an MQTT observer hear a repeater pass your ping along?"
+      a:
+        - { label: "Yes, an observer heard it", end: "DEAD" }
+        - { label: "No, nobody heard it", end: "TX" }
+    disc:
+      q: "Did a repeater answer your discovery request?"
+      a:
+        - { label: "Yes, a repeater replied", end: "DISC" }
+        - { label: "No reply", end: "DROP" }
+    listen:
+      q: "Did you hear any mesh traffic?"
+      a:
+        - { label: "Yes, I heard traffic", end: "RX" }
+        - { label: "Nothing at all", end: "NONE" }
+
+flyer:
+  url: "https://okimesh.org/map-the-mesh/"
+  discord: "discord.okimesh.org"
 
 # Real screenshots shown beside the etiquette rules.
 settings_shots:

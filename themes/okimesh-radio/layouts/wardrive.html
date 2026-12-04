@@ -157,7 +157,6 @@
             class="block mx-auto w-full max-w-[260px] h-[340px] object-cover {{ if eq $s.pos "bottom" }}object-bottom{{ else }}object-top{{ end }} rounded-t-[22px] border border-b-0 border-border-bright shadow-[0_-8px_40px_-16px_var(--color-signal)]" />
           <figcaption class="sr-only">{{ $s.caption }}</figcaption>
         </figure>
-        <p class="font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint -mt-3 mb-4">{{ $s.caption }}</p>
         {{ end }}
         <div class="flex items-center justify-between mb-5">
           <span class="w-11 h-11 rounded-full border-2 border-signal font-mono text-signal flex items-center justify-center">{{ printf "%02d" (add $i 1) }}</span>
@@ -176,6 +175,52 @@
       </li>
       {{ end }}
     </ol>
+
+    {{ with $d.checklist }}
+    <div id="wd-kit" class="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-start border border-border bg-bg-2 p-6 sm:p-8">
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-3">BEFORE YOU ROLL</p>
+        <h3 class="text-2xl font-bold tracking-tight mb-3">Driveway checklist</h3>
+        <p class="text-muted mb-5">Tick these off before you pull out. Your ticks are saved in this browser, so it's ready for next time.</p>
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span class="text-muted"><span data-kit-count>0</span>/{{ len . }} ready</span>
+          <span class="flex-1 h-1.5 bg-surface overflow-hidden"><span data-kit-bar class="block h-full w-0 bg-signal transition-[width] duration-300"></span></span>
+          <button type="button" data-kit-reset class="text-faint hover:text-signal underline underline-offset-2 cursor-pointer">reset</button>
+        </div>
+        <p data-kit-done class="hidden mt-4 font-mono text-xs tracking-[0.16em] text-signal">✓ READY TO MAP. DRIVE SAFE.</p>
+      </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
+        {{ range $i, $item := . }}
+        <li class="bg-bg sm:[&:last-child:nth-child(odd)]:col-span-2">
+          <label class="flex items-start gap-3 p-4 cursor-pointer hover:bg-surface has-checked:bg-signal/10">
+            <input type="checkbox" data-kit-item="{{ $i }}" class="peer mt-0.5 w-5 h-5 shrink-0 accent-[var(--color-signal)] cursor-pointer" />
+            <span class="text-[0.95rem] text-text peer-checked:text-muted peer-checked:line-through decoration-faint">{{ $item }}</span>
+          </label>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    <script>
+    {
+      const box = document.getElementById('wd-kit');
+      const KEY = 'okimesh-wardrive-kit';
+      const boxes = [...box.querySelectorAll('[data-kit-item]')];
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+      boxes.forEach(b => { b.checked = saved.includes(b.dataset.kitItem); });
+      const render = () => {
+        const n = boxes.filter(b => b.checked).length;
+        box.querySelector('[data-kit-count]').textContent = n;
+        box.querySelector('[data-kit-bar]').style.width = (n / boxes.length * 100) + '%';
+        box.querySelector('[data-kit-done]').classList.toggle('hidden', n < boxes.length);
+      };
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.kitItem))); } catch (e) {} };
+      boxes.forEach(b => b.addEventListener('change', () => { save(); render(); }));
+      box.querySelector('[data-kit-reset]').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; }); save(); render(); });
+      render();
+    }
+    </script>
+    {{ end }}
   </div>
 </section>
 
@@ -219,6 +264,100 @@
   </div>
 </section>
 
+{{/* ---------- EXPLAINER: WHAT COLOR WILL MY SQUARE BE? ---------- */}}
+{{ with $d.explainer }}
+<section class="section" id="decoder">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>TRY IT<span class="rule"></span><span class="tag">ONE PING</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 items-stretch">
+      <div class="border border-border bg-bg-2 p-6 sm:p-8 flex flex-col">
+        <h2 class="text-[clamp(1.6rem,3.2vw,2.3rem)] font-bold tracking-tight mb-2">What color will my square be?</h2>
+        <p class="text-muted mb-6">Follow one ping from your radio and see which square it paints.</p>
+        <ol data-dec-path class="flex flex-wrap gap-2 mb-5 font-mono text-[0.7rem] tracking-[0.08em] uppercase"></ol>
+        <p data-dec-q class="text-xl font-semibold mb-5 min-h-[3.5rem]" aria-live="polite"></p>
+        <div data-dec-a class="grid gap-3"></div>
+        <div class="mt-auto pt-6">
+          <button type="button" data-dec-reset class="hidden font-mono text-xs uppercase tracking-[0.12em] border border-border-bright px-4 py-2 text-signal hover:bg-surface cursor-pointer">↺ Start over</button>
+        </div>
+      </div>
+
+      <div class="border border-border bg-bg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div data-dec-grid class="grid grid-cols-3 gap-2 mb-6" aria-hidden="true">
+          {{ range $d.squares }}
+          <span data-code="{{ .code }}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-[4px] opacity-25 transition-all duration-300" style="background: {{ .color | safeCSS }}"></span>
+          {{ end }}
+        </div>
+        <div data-dec-result aria-live="polite">
+          <p class="font-mono text-xs tracking-[0.16em] text-faint">YOUR SQUARE</p>
+          <p class="text-muted mt-2">Answer the questions to find out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const root = document.getElementById('decoder');
+  const tree = {{ . | jsonify | safeJS }};
+  const squares = {{ $d.squares | jsonify | safeJS }};
+  const byCode = Object.fromEntries(squares.map(s => [s.code, s]));
+  const qEl = root.querySelector('[data-dec-q]');
+  const aEl = root.querySelector('[data-dec-a]');
+  const pathEl = root.querySelector('[data-dec-path]');
+  const resEl = root.querySelector('[data-dec-result]');
+  const reset = root.querySelector('[data-dec-reset]');
+  const cells = [...root.querySelectorAll('[data-dec-grid] [data-code]')];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let path = [];
+
+  const light = code => cells.forEach(c => {
+    const on = c.dataset.code === code;
+    c.style.opacity = code ? (on ? '1' : '.15') : '.25';
+    c.style.transform = on ? 'scale(1.18)' : '';
+    c.style.boxShadow = on ? '0 0 0 3px var(--color-bg), 0 0 0 5px ' + c.style.background + ', 0 0 40px -6px ' + c.style.background : '';
+  });
+
+  const drawPath = () => {
+    pathEl.innerHTML = path.map(p => '<li class="border border-border px-2 py-1 text-muted">' + esc(p) + '</li>').join('');
+    reset.classList.toggle('hidden', !path.length);
+  };
+
+  const show = id => {
+    const st = tree.steps[id];
+    qEl.textContent = st.q;
+    aEl.innerHTML = st.a.map((a, i) =>
+      '<button type="button" data-i="' + i + '" class="text-left border border-border-bright px-4 py-3 min-h-[44px] hover:border-signal hover:bg-surface transition-colors cursor-pointer">' + esc(a.label) + ' →</button>').join('');
+    aEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const a = st.a[+b.dataset.i];
+      path.push(a.label); drawPath();
+      a.go ? show(a.go) : finish(a.end);
+    }));
+    drawPath();
+  };
+
+  const finish = code => {
+    qEl.textContent = 'That ping paints…';
+    aEl.innerHTML = '';
+    const s = byCode[code];
+    if (!s) {
+      light(null);
+      resEl.innerHTML = '<p class="font-mono text-xs tracking-[0.16em] text-faint">NO SQUARE</p><p class="text-2xl font-bold mt-2">Nothing to paint</p><p class="text-muted mt-2 max-w-[32ch] mx-auto">Nothing sent and nothing heard. Make sure Hybrid Mode is on.</p>';
+      return;
+    }
+    light(code);
+    resEl.innerHTML = '<p class="font-mono text-xs tracking-[0.16em] text-faint"><span class="inline-block w-2.5 h-2.5 rounded-[2px] mr-2 align-[1px]" style="background:' + esc(s.color) + '"></span>' + esc(s.code) + '</p><p class="text-2xl font-bold mt-2">' + esc(s.name) + '</p><p class="text-muted mt-2 max-w-[32ch] mx-auto">' + esc(s.text) + '</p>';
+  };
+
+  reset.addEventListener('click', () => {
+    path = []; light(null);
+    resEl.innerHTML = '<p class="font-mono text-xs tracking-[0.16em] text-faint">YOUR SQUARE</p><p class="text-muted mt-2">Answer the questions to find out.</p>';
+    show(tree.start);
+  });
+  show(tree.start);
+}
+</script>
+{{ end }}
+
 {{/* ---------- MODES ---------- */}}
 <section class="section">
   <div class="wrap">
@@ -226,7 +365,16 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       {{ range $i, $m := $d.modes }}
       <div class="p-6 bg-bg-2 border {{ if eq $i 0 }}border-signal shadow-[0_0_0_1px_var(--color-signal),0_0_40px_-12px_var(--color-signal)]{{ else }}border-border{{ end }}">
-        <p class="font-mono text-[0.7rem] tracking-[0.16em] {{ if eq $i 0 }}text-signal{{ else }}text-faint{{ end }} mb-2">{{ $m.tag }}</p>
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-mono text-[0.7rem] tracking-[0.16em] {{ if eq $i 0 }}text-signal{{ else }}text-faint{{ end }}">{{ $m.tag }}</p>
+          <span class="w-12 h-12 rounded-lg flex items-center justify-center bg-[#1e2a4a] border border-[#3b4a7a] text-[#8b9cff]">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {{ if eq $m.icon "hybrid" }}<path d="M3 15h9M9 12l3 3-3 3M21 9h-9M15 6l-3 3 3 3"/>
+              {{ else if eq $m.icon "passive" }}<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9a2 2 0 0 1 4 0"/><path d="M3.5 7a9 9 0 0 1 2-3.2"/>
+              {{ else }}<path d="M7 4v10a4 4 0 0 0 8 0V9a2 2 0 0 1 4 0v11"/><circle cx="7" cy="4" r="1.5"/><circle cx="19" cy="20" r="1.5"/>{{ end }}
+            </svg>
+          </span>
+        </div>
         <h3 class="text-2xl font-bold mb-3">{{ $m.name }}</h3>
         <p class="text-muted mb-5">{{ $m.text }}</p>
         <p class="font-mono text-xs text-faint border-t border-border pt-3">BEST FOR · <span class="text-text">{{ $m.best }}</span></p>
@@ -305,17 +453,18 @@
 {{/* ---------- CTA ---------- */}}
 <section class="py-[clamp(56px,9vw,98px)]" id="join">
   <div class="wrap">
-    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-linear-to-br from-surface to-bg overflow-hidden">
+    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-bg overflow-hidden">
+      <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" alt="" aria-hidden="true" loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover object-[55%_55%] opacity-35 pointer-events-none" />
+      <div class="absolute inset-0 bg-linear-to-r from-bg via-bg/85 to-bg/30 pointer-events-none"></div>
       <span class="absolute top-3 right-4 font-mono text-[0.7rem] text-signal tracking-widest">● TX</span>
-      <div class="absolute -right-6 -bottom-6 grid grid-cols-6 gap-1 opacity-30 pointer-events-none" aria-hidden="true">
-        {{ range seq 36 }}<span class="w-5 h-5 rounded-sm" style="background: {{ index (slice "#16a34a" "#16a34a" "#06b6d4" "#16a34a" "#f97316" "#16a34a") (mod . 6) | safeCSS }}"></span>{{ end }}
-      </div>
       <h2 class="text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch] relative">{{ $d.cta.title }}</h2>
       <p class="text-muted max-w-[52ch] mb-7 relative">{{ $d.cta.body }}</p>
       <div class="flex flex-wrap border border-border w-fit relative">
         <a href="{{ $d.cta.primary_url }}" class="font-mono text-sm px-6 py-3 bg-signal text-on-signal font-semibold hover:bg-text transition-colors">{{ $d.cta.primary }}</a>
         <a href="{{ $d.cta.secondary_url }}" target="_blank" rel="noopener" class="font-mono text-sm px-6 py-3 text-text hover:bg-surface hover:text-signal border-l border-border transition-colors">{{ $d.cta.secondary }}</a>
       </div>
+      <p class="relative mt-6 font-mono text-xs text-muted">Giving a talk or running a meetup? <a href="{{ "map-the-mesh/flyer/" | relURL }}" class="text-signal underline underline-offset-2">Print the Map the Mesh flyer →</a></p>
     </div>
   </div>
 </section>

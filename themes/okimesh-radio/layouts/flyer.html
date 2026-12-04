@@ -1,0 +1,95 @@
+{{- /* Standalone printable flyer (no site chrome). Letter size, prints in color or grayscale. */ -}}
+{{- $d := hugo.Data.wardrive -}}
+{{- $url := $d.flyer.url -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>{{ .Title }} · OKI Mesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: letter; margin: 0.45in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #e7ebf0; color: #0b1220; font: 15px/1.45 "IBM Plex Sans", system-ui, sans-serif; }
+  .bar { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 14px; background: #0b1220; color: #e2f2ff; font: 500 13px "IBM Plex Mono", monospace; }
+  .bar button, .bar a { font: inherit; letter-spacing: .08em; text-transform: uppercase; padding: 10px 16px; border: 1px solid #22d3ee; color: #22d3ee; background: none; cursor: pointer; text-decoration: none; }
+  .bar button { background: #22d3ee; color: #031020; font-weight: 600; }
+  .sheet { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.5in; box-shadow: 0 10px 40px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 0.22in; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #0b1220; padding-bottom: 8px; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .14em; }
+  .top b { color: #0891b2; }
+  h1 { font-size: 54px; line-height: .98; letter-spacing: -.02em; margin: 0; }
+  h1 span { color: #0891b2; display: block; }
+  .lede { font-size: 17px; max-width: 46ch; margin: 0; color: #334155; }
+  .map { position: relative; border: 2px solid #0b1220; }
+  .map img { display: block; width: 100%; height: 3.1in; object-fit: cover; object-position: 50% 55%; }
+  .map span { position: absolute; left: 10px; bottom: 10px; background: #0b1220; color: #fff; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .12em; padding: 5px 8px; }
+  .row { display: grid; grid-template-columns: 1fr 2.05in; gap: 0.3in; align-items: start; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  ol li { counter-increment: s; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; }
+  ol li::before { content: counter(s); width: 38px; height: 38px; border-radius: 50%; border: 2px solid #0891b2; color: #0891b2; font: 600 17px "IBM Plex Mono", monospace; display: flex; align-items: center; justify-content: center; }
+  ol b { display: block; font-size: 17px; }
+  ol p { margin: 2px 0 0; color: #334155; font-size: 14px; }
+  .qr { border: 2px solid #0b1220; padding: 10px; text-align: center; }
+  .qr img, .qr canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .qr p { margin: 8px 0 0; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .06em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; border-top: 3px solid #0b1220; padding-top: 10px; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .06em; }
+  @media print {
+    body { background: #fff; }
+    .bar { display: none; }
+    .sheet { margin: 0; width: auto; min-height: 0; height: 10.1in; box-shadow: none; padding: 0; }
+  }
+  @media screen and (max-width: 8.8in) {
+    .sheet { width: auto; min-height: 0; margin: 12px; padding: 20px; }
+    h1 { font-size: 40px; }
+    .row { grid-template-columns: 1fr; }
+    .qr { max-width: 2.2in; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <button type="button" onclick="window.print()">Print this flyer</button>
+    <a href="{{ "map-the-mesh/" | relURL }}">← Back to Map the Mesh</a>
+  </div>
+
+  <main class="sheet">
+    <div class="top"><span>OKI MESH <b>//</b> OHIO · KENTUCKY · INDIANA</span><span>910.525 MHz</span></div>
+
+    <h1>Every drive <span>draws the map.</span></h1>
+    <p class="lede">Leave your MeshCore radio on while you drive. The free <b>MeshMapper</b> app sends tiny test pings and paints where the mesh reaches, and where it doesn't yet.</p>
+
+    <div class="map">
+      <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" alt="OKI Mesh coverage map on MeshMapper across Ohio, Kentucky and Indiana" />
+      <span>THE OKI MAP · EVERY SQUARE IS A DRIVE</span>
+    </div>
+
+    <div class="row">
+      <ol>
+        <li><div><b>Get MeshMapper</b><p>Free on Android and iPhone. Allow location while using the app.</p></div></li>
+        <li><div><b>Connect your radio</b><p>Connect tab → Scan → pick your companion. It sets up #wardriving for you.</p></div></li>
+        <li><div><b>Set your antenna</b><p>Map tab → Controls → Antenna: External on the roof or window, Internal inside the car.</p></div></li>
+        <li><div><b>Tap Hybrid and drive</b><p>Leave Smart Pinging and Auto-Stop on, keep Broadcast My Coordinates off. Your commute does the rest.</p></div></li>
+      </ol>
+      <div class="qr">
+        {{- with images.QR $url (dict "level" "medium" "scale" 8 "targetDir" "images/qr") }}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="QR code for {{ $url }}" />
+        {{- end }}
+        <p>SCAN TO START<br>{{ replaceRE "^https?://" "" $url | strings.TrimSuffix "/" }}</p>
+      </div>
+    </div>
+
+    <div class="legend">
+      {{ range $d.squares }}<span><i style="background: {{ .color | safeCSS }}"></i>{{ .name }}</span>{{ end }}
+    </div>
+
+    <div class="foot"><span>Questions? {{ $d.flyer.discord }}</span><span>okimesh.org</span></div>
+  </main>
+</body>
+</html>
