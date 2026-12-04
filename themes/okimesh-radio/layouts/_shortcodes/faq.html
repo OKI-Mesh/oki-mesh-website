@@ -1,0 +1,208 @@
+{{/* Searchable FAQ, driven by data/faq.yaml */}}
+{{ $faq := site.Data.faq }}
+{{ $count := 0 }}{{ range $faq.categories }}{{ $count = add $count (len .items) }}{{ end }}
+
+<div class="not-prose" id="faq">
+
+  {{/* Search */}}
+  <div class="sticky top-14 z-20 bg-bg/90 backdrop-blur border border-border p-3 sm:p-4 mb-6">
+    <label class="relative block">
+      <span class="sr-only">Search the FAQ</span>
+      <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-faint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input data-faq-search type="search" autocomplete="off" placeholder="Search {{ $count }} answers: try “license”, “range”, “private”…"
+        class="w-full bg-bg border border-border-bright pl-12 pr-14 py-3 text-base text-text placeholder:text-faint focus:outline-none focus:border-signal focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-signal)_25%,transparent)]" />
+      <kbd class="hidden sm:block absolute right-4 top-1/2 -translate-y-1/2 font-mono text-[0.7rem] text-faint border border-border px-1.5 py-0.5">/</kbd>
+    </label>
+    <div class="flex gap-2 mt-3 overflow-x-auto sm:flex-wrap sm:overflow-visible -mx-3 px-3 sm:mx-0 sm:px-0 [scrollbar-width:none]" role="tablist" aria-label="Filter by topic">
+      <button type="button" data-faq-cat="all" aria-pressed="true" class="faq-chip">All</button>
+      {{ range $faq.categories }}
+      <button type="button" data-faq-cat="{{ .id }}" aria-pressed="false" class="faq-chip">{{ .name }}</button>
+      {{ end }}
+    </div>
+  </div>
+
+  {{/* Most asked */}}
+  <section data-faq-top class="mb-12">
+    <h2 class="mt-0! mb-4! font-mono text-xs tracking-[0.18em] uppercase text-signal flex items-center gap-4"><span>Most asked</span><span class="flex-1 h-px bg-border"></span></h2>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {{ range $faq.categories }}{{ range .items }}{{ if .top }}
+      <a href="#{{ .id }}" data-faq-jump="{{ .id }}"
+        class="no-underline! group border border-border bg-bg-2 p-4 hover:border-signal hover:bg-surface transition-colors flex flex-col justify-between gap-3">
+        <span class="text-text font-semibold leading-snug">{{ .q }}</span>
+        <span class="font-mono text-xs text-faint group-hover:text-signal">Answer →</span>
+      </a>
+      {{ end }}{{ end }}{{ end }}
+    </div>
+  </section>
+
+  {{/* Questions */}}
+  {{ range $faq.categories }}
+  <section data-faq-section="{{ .id }}" class="mb-12">
+    <h2 class="mt-0! mb-4! flex items-center gap-3 text-2xl font-semibold text-text">
+      <span class="w-10 h-10 flex items-center justify-center border border-border-bright text-signal">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {{ if eq .icon "signal" }}<path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v8"/>
+          {{ else if eq .icon "radio" }}<rect x="5" y="9" width="14" height="12" rx="2"/><path d="M15 9V3M9 15h.01M13 15h2"/>
+          {{ else if eq .icon "lock" }}<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          {{ else if eq .icon "tower" }}<path d="M12 6v-3M8 21l4-15 4 15M9.5 15h5M6 6a8 8 0 0 1 12 0"/>
+          {{ else }}<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4.5"/>{{ end }}
+        </svg>
+      </span>
+      {{ .name }}
+      <span class="ml-auto font-mono text-xs text-faint font-normal">{{ len .items }}</span>
+    </h2>
+
+    <div class="border border-border border-b-0">
+      {{ range .items }}
+      <details id="{{ .id }}" data-faq-item class="group border-b border-border scroll-mt-48 open:bg-bg-2">
+        <summary class="cursor-pointer list-none flex items-center gap-4 px-5 py-4 hover:bg-surface [&::-webkit-details-marker]:hidden">
+          <span data-faq-q class="flex-1 font-semibold text-text">{{ .q }}</span>
+          <span class="w-7 h-7 shrink-0 flex items-center justify-center border border-border text-signal font-mono group-open:border-signal"><span class="transition-transform duration-200 group-open:rotate-45">+</span></span>
+        </summary>
+        <div class="px-5 pb-5">
+          <div data-faq-a class="prose max-w-[72ch] [&_p]:my-2 [&_a]:text-signal">{{ .a | markdownify }}</div>
+          <div class="mt-4 flex items-center gap-4 font-mono text-[0.7rem] uppercase tracking-[0.12em]">
+            <button type="button" data-faq-copy="{{ .id }}" class="text-faint hover:text-signal cursor-pointer">⧉ Copy link</button>
+            <a href="https://discord.okimesh.org" target="_blank" rel="noopener" class="no-underline! text-faint hover:text-signal">Still stuck → Discord</a>
+          </div>
+        </div>
+      </details>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* Empty state */}}
+  <div data-faq-empty class="hidden border border-border bg-bg-2 p-8 text-center mb-12">
+    <p class="text-xl font-semibold text-text mb-2">No answer for “<span data-faq-term></span>” yet.</p>
+    <p class="text-muted mb-5">Ask the community. Someone's usually around, and good questions end up on this page.</p>
+    <a href="https://discord.okimesh.org" target="_blank" rel="noopener" class="no-underline! inline-block font-mono text-xs uppercase tracking-[0.12em] px-5 py-3 bg-signal text-on-signal">Ask in Discord →</a>
+  </div>
+
+  {{/* Still have a question */}}
+  <div class="border border-signal/40 bg-signal/5 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+    <div class="flex-1">
+      <p class="font-mono text-xs tracking-[0.18em] uppercase text-signal mb-1">Didn't find it?</p>
+      <p class="text-xl font-semibold text-text">Ask a human. The mesh is run by people who like helping.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="https://discord.okimesh.org" target="_blank" rel="noopener" class="no-underline! font-mono text-xs uppercase tracking-[0.12em] px-5 py-3 bg-signal text-on-signal">Join Discord →</a>
+      <a href="/getting-started/" class="no-underline! font-mono text-xs uppercase tracking-[0.12em] px-5 py-3 border border-border-bright text-signal hover:bg-surface">Quick start</a>
+    </div>
+  </div>
+</div>
+
+{{/* Structured data so search engines can show answers directly */}}
+{{ $qa := slice }}
+{{ range $faq.categories }}{{ range .items }}
+{{ $qa = $qa | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify | strings.TrimSpace))) }}
+{{ end }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qa | jsonify | safeJS }}</script>
+
+<style>
+  #faq .faq-chip { flex: none; white-space: nowrap; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem .8rem; border: 1px solid var(--color-border); color: var(--color-muted); cursor: pointer; transition: all .15s; }
+  #faq .faq-chip:hover { border-color: var(--color-border-bright); color: var(--color-text); }
+  #faq .faq-chip[aria-pressed="true"] { background: var(--color-signal); border-color: var(--color-signal); color: var(--color-on-signal); }
+  #faq mark { background: color-mix(in srgb, var(--color-signal) 30%, transparent); color: var(--color-text); padding: 0; border-radius: 2px; }
+  #faq details[open] summary { border-bottom: 1px solid transparent; }
+  #faq .faq-flash { animation: faq-flash 1.4s ease-out; }
+  @keyframes faq-flash { from { box-shadow: inset 3px 0 0 var(--color-signal), 0 0 0 1px var(--color-signal); } to { box-shadow: inset 3px 0 0 transparent, 0 0 0 1px transparent; } }
+  @media (prefers-reduced-motion: reduce) { #faq .faq-flash { animation: none; } }
+</style>
+
+<script>
+{
+  const root = document.getElementById('faq');
+  if (root) {
+    const input = root.querySelector('[data-faq-search]');
+    const items = [...root.querySelectorAll('[data-faq-item]')];
+    const sections = [...root.querySelectorAll('[data-faq-section]')];
+    const chips = [...root.querySelectorAll('[data-faq-cat]')];
+    const top = root.querySelector('[data-faq-top]');
+    const empty = root.querySelector('[data-faq-empty]');
+    let cat = 'all';
+
+    // Keep original text so highlighting can be undone.
+    items.forEach(d => {
+      d._q = d.querySelector('[data-faq-q]');
+      d._a = d.querySelector('[data-faq-a]');
+      d._qText = d._q.textContent;
+      d._aHTML = d._a.innerHTML;
+      d._hay = (d._qText + ' ' + d._a.textContent).toLowerCase();
+    });
+
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const mark = (node, re) => {
+      const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      const hits = [];
+      while (walk.nextNode()) if (re.test(walk.currentNode.nodeValue)) hits.push(walk.currentNode);
+      hits.forEach(t => {
+        const span = document.createElement('span');
+        span.innerHTML = t.nodeValue.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(re, '<mark>$1</mark>');
+        t.replaceWith(...span.childNodes);
+      });
+    };
+
+    const apply = () => {
+      const term = input.value.trim().toLowerCase();
+      const words = term.split(/\s+/).filter(Boolean);
+      const re = words.length ? new RegExp('(' + words.map(esc).join('|') + ')', 'gi') : null;
+      let shown = 0;
+
+      items.forEach(d => {
+        const inCat = cat === 'all' || d.closest('[data-faq-section]').dataset.faqSection === cat;
+        const hit = words.every(w => d._hay.includes(w));
+        const show = inCat && hit;
+        d.hidden = !show;
+        d._q.textContent = d._qText;
+        d._a.innerHTML = d._aHTML;
+        if (show) shown++;
+        if (show && re) { mark(d._q, re); mark(d._a, re); }
+        if (words.length) d.open = show;
+      });
+      sections.forEach(s => { s.hidden = !s.querySelector('[data-faq-item]:not([hidden])'); });
+      top.hidden = !!words.length || cat !== 'all';
+      empty.classList.toggle('hidden', shown > 0);
+      root.querySelector('[data-faq-term]').textContent = input.value.trim();
+    };
+
+    input.addEventListener('input', apply);
+    chips.forEach(c => c.addEventListener('click', () => {
+      cat = c.dataset.faqCat;
+      chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+      apply();
+    }));
+
+    // "/" focuses search, Esc clears it.
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+      if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; apply(); }
+    });
+
+    // Open + highlight the question named in the URL.
+    const openHash = () => {
+      const d = location.hash && document.getElementById(location.hash.slice(1));
+      if (!d || !d.matches('[data-faq-item]')) return;
+      if (d.hidden) { input.value = ''; cat = 'all'; chips.forEach(x => x.setAttribute('aria-pressed', x.dataset.faqCat === 'all')); apply(); }
+      d.open = true;
+      d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      d.classList.remove('faq-flash'); void d.offsetWidth; d.classList.add('faq-flash');
+    };
+    window.addEventListener('hashchange', openHash);
+    openHash();
+
+    // Keep the URL in sync with the open question.
+    items.forEach(d => d.addEventListener('toggle', () => {
+      if (d.open && !input.value) history.replaceState(null, '', '#' + d.id);
+    }));
+
+    root.addEventListener('click', e => {
+      const c = e.target.closest('[data-faq-copy]');
+      if (!c) return;
+      const url = location.origin + location.pathname + '#' + c.dataset.faqCopy;
+      const done = () => { const old = c.textContent; c.textContent = '✓ Copied'; setTimeout(() => { c.textContent = old; }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done).catch(() => {});
+    });
+  }
+}
+</script>
