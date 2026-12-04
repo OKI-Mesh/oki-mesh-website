@@ -1,0 +1,309 @@
+{{ define "main" }}
+{{ $d := hugo.Data.wardrive }}
+{{ $map := index site.Params.maps "meshmapper" }}
+
+<style>
+  /* Map the Mesh landing page: hero trail animation */
+  .wd-sq { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wd-pop 9s infinite; }
+  @keyframes wd-pop {
+    0% { opacity: 0; transform: scale(.4); }
+    4% { opacity: .95; transform: scale(1.15); }
+    8% { opacity: .9; transform: scale(1); }
+    88% { opacity: .9; }
+    96%, 100% { opacity: 0; }
+  }
+  .wd-ping { transform-box: fill-box; transform-origin: center; animation: wd-ping 1.8s ease-out infinite; }
+  @keyframes wd-ping { 0% { opacity: .7; transform: scale(.3); } 100% { opacity: 0; transform: scale(2.4); } }
+  .wd-dash { animation: wd-dash 1.2s linear infinite; }
+  @keyframes wd-dash { to { stroke-dashoffset: -22; } }
+  @media (prefers-reduced-motion: reduce) {
+    .wd-sq { animation: none; opacity: .9; }
+    .wd-ping, .wd-dash, .wd-car { animation: none; }
+  }
+  .wd-faq summary::-webkit-details-marker { display: none; }
+  .wd-faq[open] .wd-plus { transform: rotate(45deg); }
+</style>
+
+{{/* ---------- HERO ---------- */}}
+<section class="relative overflow-hidden border-b border-border">
+  <div class="absolute inset-0 opacity-[.35] pointer-events-none"
+    style="background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);"></div>
+
+  <div class="wrap relative py-[clamp(48px,8vw,104px)]">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 items-center">
+
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-5">{{ $d.hero.eyebrow }}</p>
+        <h1 class="text-[clamp(2.6rem,6.6vw,5.2rem)] font-bold leading-[0.96] tracking-tight mb-6">
+          {{ $d.hero.headline_pre }}
+          <span class="block text-signal">{{ $d.hero.headline_accent }}</span>
+        </h1>
+        <p class="text-muted text-lg max-w-[52ch] mb-8">{{ $d.hero.lede | safeHTML }}</p>
+        <div class="flex flex-wrap border border-border w-fit">
+          {{ range $d.hero.actions }}
+          <a href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener"{{ end }}
+            class="btn {{ if eq .class "go" }}btn-primary{{ else }}btn-secondary{{ end }}">{{ .label }}</a>
+          {{ end }}
+        </div>
+        <p class="font-mono text-[0.7rem] text-faint tracking-[0.14em] mt-6">FREE APP · ANDROID + IOS · ANY MESHCORE COMPANION</p>
+      </div>
+
+      {{/* Animated trail: a car drives a road and paints coverage squares */}}
+      <figure class="relative border border-border bg-bg-2/80 aspect-[4/3]">
+        <span class="absolute top-2 left-3 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">
+          <b class="text-signal">LIVE_TRAIL</b> // WARDRIVE · HYBRID
+        </span>
+        <span class="absolute bottom-2 right-3 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">OKIMESH · 910.525 MHz</span>
+        <svg viewBox="0 0 480 360" class="w-full h-full" role="img"
+          aria-label="A car drives along a road while coverage squares appear behind it: green where repeaters heard it, orange where they didn't, and red in a dead zone.">
+          <defs>
+            <radialGradient id="wd-glow"><stop offset="0" stop-color="var(--color-signal)" stop-opacity=".45"/><stop offset="1" stop-color="var(--color-signal)" stop-opacity="0"/></radialGradient>
+          </defs>
+
+          {{/* terrain + towers */}}
+          <path d="M0 300 Q90 250 170 270 T330 230 T480 250 V360 H0Z" fill="var(--color-surface)" opacity=".7"/>
+          <g stroke="var(--color-muted)" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M112 196 L104 228 M112 196 L120 228 M107 214 L117 214"/>
+            <path d="M372 150 L362 190 M372 150 L382 190 M366 172 L378 172"/>
+          </g>
+          <line x1="112" y1="196" x2="112" y2="150" stroke="var(--color-signal)" stroke-width="3"/>
+          <line x1="372" y1="150" x2="372" y2="104" stroke="var(--color-signal)" stroke-width="3"/>
+          <circle cx="112" cy="150" r="5" fill="var(--color-signal)"/><circle cx="372" cy="104" r="5" fill="var(--color-signal)"/>
+          <circle cx="112" cy="150" r="9" fill="none" stroke="var(--color-signal)" class="wd-ping"/>
+          <circle cx="372" cy="104" r="9" fill="none" stroke="var(--color-signal)" class="wd-ping" style="animation-delay:.9s"/>
+
+          {{/* road */}}
+          <path id="wd-road" d="M20 320 C90 300 80 250 150 245 S250 290 300 250 S380 170 460 160"
+            fill="none" stroke="var(--color-border-bright)" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+          <path d="M20 320 C90 300 80 250 150 245 S250 290 300 250 S380 170 460 160"
+            fill="none" stroke="var(--color-faint)" stroke-width="1.5" stroke-dasharray="8 14" class="wd-dash"/>
+
+          {{/* coverage squares, revealed in order along the road */}}
+          {{ $pts := slice
+            (slice 28 300 "#16a34a") (slice 52 296 "#16a34a") (slice 74 284 "#16a34a") (slice 90 266 "#06b6d4")
+            (slice 112 252 "#16a34a") (slice 136 244 "#16a34a") (slice 160 248 "#16a34a") (slice 184 258 "#f97316")
+            (slice 206 270 "#dc2626") (slice 228 276 "#dc2626") (slice 250 272 "#f97316") (slice 272 262 "#06b6d4")
+            (slice 294 248 "#16a34a") (slice 314 230 "#16a34a") (slice 334 212 "#16a34a") (slice 356 194 "#06b6d4")
+            (slice 378 180 "#16a34a") (slice 402 170 "#16a34a") (slice 426 164 "#16a34a") }}
+          {{ range $i, $p := $pts }}
+          <rect x="{{ index $p 0 }}" y="{{ sub (index $p 1) 26 }}" width="16" height="16" rx="2"
+            fill="{{ index $p 2 }}" class="wd-sq" style="animation-delay: {{ mul $i 0.45 }}s"/>
+          {{ end }}
+
+          {{/* the car */}}
+          <g class="wd-car">
+            <circle r="26" fill="url(#wd-glow)"/>
+            <circle r="7" fill="var(--color-amber)" stroke="var(--color-bg)" stroke-width="2"/>
+            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#wd-road"/>
+            </animateMotion>
+          </g>
+
+          {{/* dead-zone flag */}}
+          <g font-family="var(--font-mono)" font-size="11">
+            <line x1="217" y1="236" x2="217" y2="206" stroke="#dc2626" stroke-width="1.5"/>
+            <rect x="217" y="196" width="78" height="18" fill="var(--color-bg)" stroke="#dc2626"/>
+            <text x="224" y="209" fill="#f87171">DEAD ZONE</text>
+          </g>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+{{/* ---------- WHY ---------- */}}
+<section class="section">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>01 · WHY IT MATTERS<span class="rule"></span><span class="tag">3 REASONS</span></div>
+    <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight max-w-[22ch] mb-10">The mesh is only as good as the map of it.</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 border border-border">
+      {{ range $i, $w := $d.why }}
+      <div class="p-7 bg-bg-2 {{ if gt $i 0 }}border-t md:border-t-0 md:border-l border-border{{ end }}">
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-4">0x0{{ add $i 1 }} · {{ $w.key }}</p>
+        <h3 class="text-xl font-semibold mb-3">{{ $w.title }}</h3>
+        <p class="text-muted">{{ $w.text }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ---------- HOW A PING WORKS ---------- */}}
+<section class="section bg-surface/40 border-y border-border">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>02 · HOW IT WORKS<span class="rule"></span><span class="tag">ONE PING</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-10 items-center">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-5">One ping, three ways to hear it.</h2>
+        <p class="text-muted mb-4">Your radio sends a tiny message to the <b class="text-text">#wardriving</b> channel. If a repeater relays it and your radio hears the echo, that's a hit. MQTT observers hear it too, which proves the path worked both ways.</p>
+        <p class="text-muted">Your GPS position travels to MeshMapper over your <b class="text-text">phone's data</b>, never over the radio. MeshMapper paints the square, and the map gets a little more complete.</p>
+      </div>
+      <figure class="border border-border bg-bg-2 p-5 sm:p-7">
+        <svg viewBox="0 0 640 260" class="w-full h-auto" role="img" aria-label="Your radio pings #wardriving; a repeater echoes it back and an observer hears it; your phone sends GPS and results to MeshMapper over data, which paints a coverage square.">
+          <g fill="none" stroke-linecap="round">
+            <path d="M120 150 Q200 60 290 70" stroke="var(--color-signal)" stroke-width="2" stroke-dasharray="5 8" class="wd-dash"/>
+            <path d="M290 90 Q210 160 128 166" stroke="var(--color-signal)" stroke-width="2"/>
+            <path d="M326 70 L436 70" stroke="var(--color-signal)" stroke-width="2" stroke-dasharray="5 8" class="wd-dash"/>
+            <path d="M120 196 Q330 268 480 214" stroke="#a78bfa" stroke-width="2"/>
+            <path d="M486 92 L520 176" stroke="var(--color-signal)" stroke-width="2"/>
+          </g>
+          <g font-family="var(--font-mono)" text-anchor="middle">
+            <rect x="40" y="136" width="84" height="70" rx="6" fill="var(--color-amber)"/>
+            <text x="82" y="166" font-size="13" font-weight="600" fill="#2a1a00">YOU</text>
+            <text x="82" y="186" font-size="10" fill="#5a3a00">radio + phone</text>
+            <circle cx="308" cy="78" r="22" fill="var(--color-signal)"/><text x="308" y="83" font-size="13" font-weight="700" fill="var(--color-on-signal)">R</text>
+            <text x="308" y="124" font-size="11" fill="var(--color-muted)">repeater</text>
+            <text x="206" y="58" font-size="10" fill="var(--color-signal)">ping</text>
+            <text x="200" y="176" font-size="10" fill="var(--color-signal)">echo &lt; 5 s</text>
+            <rect x="440" y="48" width="120" height="44" fill="var(--color-bg)" stroke="var(--color-border-bright)"/>
+            <text x="500" y="75" font-size="12" fill="var(--color-text)">MQTT observer</text>
+            <text x="300" y="248" font-size="10" fill="#c4b5fd">GPS + result over phone data</text>
+            <rect x="470" y="178" width="140" height="60" fill="var(--color-bg)" stroke="var(--color-signal)"/>
+            <text x="540" y="204" font-size="13" font-weight="600" fill="var(--color-text)">MeshMapper</text>
+            <g transform="translate(506 214)"><rect width="12" height="12" fill="#16a34a"/><rect x="14" width="12" height="12" fill="#16a34a"/><rect x="28" width="12" height="12" fill="#06b6d4"/><rect x="42" width="12" height="12" fill="#16a34a"/><rect x="56" width="12" height="12" fill="#f97316"/></g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- START ---------- */}}
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>03 · START IN 4 STEPS<span class="rule"></span><span class="tag">~5 MIN</span></div>
+    <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-10">From pocket to map in five minutes.</h2>
+    <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-border border border-border">
+      {{ range $i, $s := $d.steps }}
+      <li class="bg-bg-2 p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="w-11 h-11 rounded-full border-2 border-signal font-mono text-signal flex items-center justify-center">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="font-mono text-[0.7rem] text-faint">⏱ {{ $s.time }}</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-3">{{ $s.title }}</h3>
+        <div class="text-muted text-[0.95rem] leading-relaxed flex-1 [&_b]:text-text [&_strong]:text-text">{{ $s.body | markdownify }}</div>
+        {{ with $s.links }}
+        <div class="mt-5 flex flex-wrap gap-2">
+          {{ range . }}
+          <a href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener"{{ end }}
+            class="whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.12em] border border-border-bright px-3 py-2 text-signal hover:bg-signal hover:text-on-signal transition-colors">{{ .label }} →</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+
+{{/* ---------- READ THE MAP + LIVE MAP ---------- */}}
+<section class="section bg-surface/40 border-y border-border" id="map">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>04 · READ THE MAP<span class="rule"></span><span class="tag">LIVE</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-start">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">What the squares mean.</h2>
+        <p class="text-muted mb-6">Each square shows the best result anyone has gotten there. Green roads are solid coverage. Red is where we need you.</p>
+        <ul class="grid gap-2">
+          {{ range $d.squares }}
+          <li class="flex gap-3 items-start border border-border bg-bg-2 p-3">
+            <span class="mt-1 w-4 h-4 shrink-0 rounded-sm" style="background: {{ .color | safeCSS }}"></span>
+            <span>
+              <span class="font-mono text-[0.7rem] tracking-[0.14em] text-faint">{{ .code }}</span>
+              <span class="block font-semibold leading-tight">{{ .name }}</span>
+              <span class="block text-sm text-muted">{{ .text }}</span>
+            </span>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="border border-border lg:sticky lg:top-20">
+        <div class="flex items-center justify-between px-3 py-2 bg-bg-2 border-b border-border font-mono text-xs">
+          <span class="text-faint"><span class="text-signal">●</span> MESHMAPPER · OKI REGION</span>
+          <a href="{{ $map }}" target="_blank" rel="noopener" class="text-muted hover:text-signal transition-colors">OPEN FULL MAP →</a>
+        </div>
+        <div class="w-full h-[70vh] min-h-[420px]">
+          <iframe src="{{ $map }}" title="OKI Mesh coverage map on MeshMapper" loading="lazy" class="w-full h-full border-0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- MODES ---------- */}}
+<section class="section">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>05 · PICK A MODE<span class="rule"></span><span class="tag">HYBRID FIRST</span></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {{ range $i, $m := $d.modes }}
+      <div class="p-6 bg-bg-2 border {{ if eq $i 0 }}border-signal shadow-[0_0_0_1px_var(--color-signal),0_0_40px_-12px_var(--color-signal)]{{ else }}border-border{{ end }}">
+        <p class="font-mono text-[0.7rem] tracking-[0.16em] {{ if eq $i 0 }}text-signal{{ else }}text-faint{{ end }} mb-2">{{ $m.tag }}</p>
+        <h3 class="text-2xl font-bold mb-3">{{ $m.name }}</h3>
+        <p class="text-muted mb-5">{{ $m.text }}</p>
+        <p class="font-mono text-xs text-faint border-t border-border pt-3">BEST FOR · <span class="text-text">{{ $m.best }}</span></p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ---------- ETIQUETTE ---------- */}}
+<section class="section bg-surface/40 border-y border-border">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>06 · GOOD MESH CITIZEN<span class="rule"></span><span class="tag">SHARED AIRTIME</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">Map more. Flood less.</h2>
+        <p class="text-muted">Every ping shares the same airwaves as everyone's messages. A few settings keep wardriving a net win for the mesh.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
+        {{ range $i, $e := $d.etiquette }}
+        <div class="bg-bg-2 p-6">
+          <p class="font-mono text-xs {{ if eq $i 3 }}text-amber{{ else }}text-signal{{ end }} mb-2">{{ if eq $i 3 }}⚠ SAFETY{{ else }}✓ RULE {{ add $i 1 }}{{ end }}</p>
+          <h3 class="text-lg font-semibold mb-2">{{ $e.title }}</h3>
+          <p class="text-muted text-sm">{{ $e.text }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- FAQ ---------- */}}
+<section class="section">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>07 · QUESTIONS<span class="rule"></span><span class="tag">{{ len $d.faq }} ANSWERS</span></div>
+    <div class="max-w-[820px] border border-border border-b-0">
+      {{ range $d.faq }}
+      <details class="wd-faq group border-b border-border bg-bg-2">
+        <summary class="list-none cursor-pointer flex items-center justify-between gap-6 px-5 py-4 hover:bg-surface">
+          <span class="font-semibold">{{ .q }}</span>
+          <span class="wd-plus font-mono text-signal text-xl leading-none transition-transform">+</span>
+        </summary>
+        <div class="px-5 pb-5 text-muted [&_strong]:text-text">{{ .a | markdownify }}</div>
+      </details>
+      {{ end }}
+    </div>
+    <p class="mt-5 text-sm text-muted">More in the <a class="text-signal underline underline-offset-2" href="https://docs.okimesh.org/books/oki-mesh-alliance/page/using-meshmappernet" target="_blank" rel="noopener">Using MeshMapper.net</a> guide and the <a class="text-signal underline underline-offset-2" href="/faq/">OKI Mesh FAQ</a>.</p>
+  </div>
+</section>
+
+{{/* ---------- CTA ---------- */}}
+<section class="py-[clamp(56px,9vw,98px)]" id="join">
+  <div class="wrap">
+    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-linear-to-br from-surface to-bg overflow-hidden">
+      <span class="absolute top-3 right-4 font-mono text-[0.7rem] text-signal tracking-widest">● TX</span>
+      <div class="absolute -right-6 -bottom-6 grid grid-cols-6 gap-1 opacity-30 pointer-events-none" aria-hidden="true">
+        {{ range seq 36 }}<span class="w-5 h-5 rounded-sm" style="background: {{ index (slice "#16a34a" "#16a34a" "#06b6d4" "#16a34a" "#f97316" "#16a34a") (mod . 6) | safeCSS }}"></span>{{ end }}
+      </div>
+      <h2 class="text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch] relative">{{ $d.cta.title }}</h2>
+      <p class="text-muted max-w-[52ch] mb-7 relative">{{ $d.cta.body }}</p>
+      <div class="flex flex-wrap border border-border w-fit relative">
+        <a href="{{ $d.cta.primary_url }}" class="font-mono text-sm px-6 py-3 bg-signal text-on-signal font-semibold hover:bg-text transition-colors">{{ $d.cta.primary }}</a>
+        <a href="{{ $d.cta.secondary_url }}" target="_blank" rel="noopener" class="font-mono text-sm px-6 py-3 text-text hover:bg-surface hover:text-signal border-l border-border transition-colors">{{ $d.cta.secondary }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

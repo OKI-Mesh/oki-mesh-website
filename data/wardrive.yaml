@@ -1,0 +1,101 @@
+# Content for the /map-the-mesh/ wardriving landing page.
+# Edit text here; the layout lives in themes/okimesh-radio/layouts/wardrive.html.
+
+hero:
+  eyebrow: "MAP THE MESH // WARDRIVE"
+  headline_pre: "Every drive"
+  headline_accent: "draws the map."
+  lede: "Leave your radio on while you drive, walk, or ride. The free <b>MeshMapper</b> app sends tiny test pings and paints the result on the coverage map — so we can see exactly where OKI Mesh reaches, and where it doesn't yet."
+  actions:
+    - label: "START WARDRIVING →"
+      url: "#start"
+      class: "go"
+    - label: "OPEN THE MAP"
+      url: "https://okimesh.meshmapper.net/"
+      class: "alt"
+
+why:
+  - key: "GAPS"
+    title: "Find the dead zones"
+    text: "A red square on a road you drive is something we can fix. You can't fix a gap nobody has found."
+  - key: "SITES"
+    title: "Put repeaters where they count"
+    text: "Real coverage data tells us which hilltop, tower, or rooftop would fill the most map. No more guessing."
+  - key: "PROOF"
+    title: "Show the mesh works"
+    text: "Green roads across three states are the best answer to \"does this actually reach me?\""
+
+steps:
+  - title: "Get the app"
+    time: "2 min"
+    body: "Install **MeshMapper** on Android or iPhone. Allow location while using the app."
+    links:
+      - label: "MeshMapper setup guide"
+        url: "https://wiki.meshmapper.net/app_getting_started/"
+  - title: "Connect your radio"
+    time: "1 min"
+    body: "Open the **Connect** tab, tap **Scan**, and pick your companion. The app sets up the **#wardriving** channel for you. No radio yet? Start with our quick start."
+    links:
+      - label: "Get on the mesh"
+        url: "/getting-started/"
+  - title: "Set your antenna"
+    time: "10 sec"
+    body: "On the **Map** tab, set **External Antenna** to **Yes** for a roof or window antenna, or **No** if the radio rides inside the car."
+  - title: "Choose Hybrid and drive"
+    time: "Every drive"
+    body: "Pick **Hybrid** mode, then go about your day. Your commute does the mapping. Results show up on the map in near real time."
+    links:
+      - label: "Full wardriving guide"
+        url: "https://docs.okimesh.org/books/oki-mesh-alliance/page/start-war-driving"
+
+squares:
+  - { color: "#16a34a", code: "BIDIR", name: "Two-way", text: "A repeater heard you, and the route worked both ways." }
+  - { color: "#06b6d4", code: "DISC", name: "Repeater replied", text: "A discovery or trace request got an answer." }
+  - { color: "#f97316", code: "TX", name: "Sent, no echo", text: "Your ping went out, but no repeat came back." }
+  - { color: "#7c3aed", code: "RX", name: "Heard only", text: "You heard mesh traffic but didn't transmit." }
+  - { color: "#6b7280", code: "DEAD", name: "Heard one way", text: "A repeater heard you, but nobody got the repeat." }
+  - { color: "#dc2626", code: "DROP", name: "Dead zone", text: "No repeats and no route. This is where we need you." }
+
+modes:
+  - name: "Hybrid"
+    tag: "RECOMMENDED"
+    text: "Alternates a discovery request with a #wardriving ping, using about half the channel traffic of the old Active mode."
+    best: "Everyday wardriving"
+  - name: "Passive"
+    tag: "ZERO FLOOD"
+    text: "Quiet zero-hop discovery every 30 seconds. Adds no flood traffic, and works even when the zone is full."
+    best: "Finding nearby repeaters"
+  - name: "Trace"
+    tag: "ONE LINK"
+    text: "Traces a single repeater by ID and logs signal both ways."
+    best: "Aiming an antenna"
+
+etiquette:
+  - title: "Commute, don't circle"
+    text: "The best data comes from drives you already make. Leave it running and forget about it."
+  - title: "Leave Smart Pinging on"
+    text: "It skips squares mapped in the last two weeks, saving airtime for real messages."
+  - title: "Let it auto-stop"
+    text: "Auto-Stop After Idle ends pinging after 30 minutes parked, so the mesh isn't flooded from a driveway."
+  - title: "Eyes on the road"
+    text: "Start your session while parked, then leave the phone alone. Bring a passenger if you want to watch."
+
+faq:
+  - q: "Does wardriving share my location?"
+    a: "Your GPS position goes to MeshMapper over your phone's data connection, not over the radio. **Broadcast My Coordinates** is off by default; leave it off. Turn on **Anonymous Mode** to stay off the public leaderboard."
+  - q: "Will it slow down the mesh?"
+    a: "Not when it's set up right. Hybrid mode, Smart Pinging, and Auto-Stop keep traffic low. Please don't use the legacy Active mode unless asked."
+  - q: "Do I need a special antenna?"
+    a: "No. Any companion radio works. A roof or window antenna gives better data, but a radio on the dash still fills in the map."
+  - q: "What if every ping comes back red?"
+    a: "That's useful data. Red squares show us where a repeater would help. Keep driving, and double-check your radio uses the OKI preset."
+  - q: "Where can I see how I'm doing?"
+    a: "Open the map and choose **Region → Leaderboard**. It ranks OKI's top wardrivers and updates once a day."
+
+cta:
+  title: "Fill in the map."
+  body: "Grab your radio, pick Hybrid, and take the long way home. Then tell us what you found in #okimesh."
+  primary: "START WARDRIVING →"
+  primary_url: "#start"
+  secondary: "JOIN THE CHAT"
+  secondary_url: "https://discord.okimesh.org"
