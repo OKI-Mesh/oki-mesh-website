@@ -1,0 +1,214 @@
+# FAQ shown on /faq/.
+# Each question needs a unique `id` (used for #links); `a` is markdown.
+# Set `top: true` to feature a question in the "Most asked" strip.
+categories:
+  - id: basics
+    name: "The basics"
+    icon: signal
+    items:
+      - id: what-is-oki-mesh
+        top: true
+        q: "What is OKI Mesh?"
+        a: |
+          A volunteer-built text messaging network that covers Ohio, Kentucky and Indiana.
+          Small LoRa radios relay messages to each other, hop by hop, so you can text people
+          miles away with **no cell service and no internet**. Nobody owns it: it's made of
+          radios that people like you put on the air.
+
+      - id: what-is-meshcore
+        q: "What's MeshCore?"
+        a: |
+          MeshCore is the free, open-source firmware and app that OKI Mesh runs on. You flash
+          it onto a cheap LoRa radio, pair the radio with the MeshCore app on your phone, and
+          you're on the network.
+
+      - id: no-internet
+        top: true
+        q: "Does it really work without cell service or internet?"
+        a: |
+          Yes. Messages travel radio-to-radio over the air. Your phone only talks to your own
+          radio over Bluetooth, so it works in airplane mode, in a dead zone, or when the power
+          and towers are down. If repeaters along the path have battery or solar power, the
+          mesh keeps working.
+
+      - id: how-far
+        q: "How far can I send a message?"
+        a: |
+          It depends on what's in between. A handheld radio reaches roughly a few hundred feet to
+          a few miles on its own. The real range comes from **repeaters**: radios on rooftops,
+          towers and hills that relay your message onward, hop after hop, across the region.
+          Check the [coverage map](/coverage/) to see where the mesh reaches today.
+
+      - id: cost
+        q: "Is it free? What does it cost?"
+        a: |
+          Using the network is free, forever, with no subscription or account. You buy your own
+          radio once; a capable starter node costs **under $50**.
+
+      - id: meshtastic
+        q: "Can I talk to Meshtastic users?"
+        a: |
+          No. Meshtastic is a different mesh project with its own protocol. The two don't talk to
+          each other, even on the same hardware. OKI Mesh is MeshCore-only, so flash
+          **MeshCore** firmware to join us.
+
+  - id: getting-on
+    name: "Getting on the air"
+    icon: radio
+    items:
+      - id: what-do-i-need
+        top: true
+        q: "What do I need to get started?"
+        a: |
+          A MeshCore-supported **915 MHz** radio, its antenna, your phone, and a USB data cable
+          for the one-time setup. The [quick start](/getting-started/) walks you through it in
+          about 25 minutes.
+
+      - id: which-radio
+        q: "Which radio should I buy?"
+        a: |
+          For a first radio, a **Heltec T114**, **Heltec V3**, **Seeed T1000-E** or
+          **RAK WisBlock (RAK4631)** are all solid picks. Whatever you buy, get the US
+          **915 MHz** version and make sure it's listed on the MeshCore flasher. See the
+          [quick start](/getting-started/) for the full rundown.
+
+      - id: license
+        top: true
+        q: "Do I need a ham radio license?"
+        a: |
+          **No.** MeshCore radios in the US run in the unlicensed 902–928 MHz band, the same
+          band used by many wireless gadgets. Anyone can use them; no license or call sign needed.
+
+      - id: settings
+        q: "What radio settings does OKI Mesh use?"
+        a: |
+          Preset **USA/Canada (Recommended)** with byte count **2 bytes**. If your settings don't
+          match, you won't hear anyone. The [quick start](/getting-started/) has a copy button
+          for each one.
+
+      - id: nobody-hears-me
+        top: true
+        q: "I can see messages, but nobody hears me. Why?"
+        a: |
+          This is the most common problem new users hit. Repeaters transmit louder than your handheld, so you can
+          hear them before they can hear you. Get **higher and closer to a window**, try
+          outdoors, or upgrade the stock antenna, which is often the biggest single improvement.
+          Then post in [Discord](https://discord.okimesh.org) and ask someone to confirm they
+          hear you.
+
+      - id: not-on-map
+        q: "Why isn't my node on the map?"
+        a: |
+          Your radio only shows up after it sends an **advert** that a repeater hears and an
+          observer reports. Tap Advert in the app, and give it a few minutes. For more on
+          reading the map, see the
+          [network viewer FAQ](https://docs.okimesh.org/books/oki-mesh-alliance/page/faq).
+
+      - id: channels
+        q: "Which channels should I join?"
+        a: |
+          You start on **Public**. After that, add the
+          [OKI recommended channels](https://docs.okimesh.org/books/oki-mesh-alliance/page/oki-recommended-channels)
+          for regional and topic chat.
+
+  - id: privacy
+    name: "Privacy & safety"
+    icon: lock
+    items:
+      - id: private
+        top: true
+        q: "Are my messages private?"
+        a: |
+          **Direct messages are end-to-end encrypted**: only you and the person you're messaging can read them.
+          The **Public** channel is different: its key is widely known, so treat it like a
+          public forum. Private channels are readable by anyone who has that channel's key, so
+          share keys only with people you trust.
+
+      - id: location
+        q: "Does the mesh show my location?"
+        a: |
+          Only if you choose to share it. You can include a position in your node's advert or
+          leave it out. Many people who share it set a rough location rather than their exact
+          home.
+
+      - id: emergencies
+        q: "Can I use it in an emergency?"
+        a: |
+          It's a great backup for staying in touch when phones and internet are down. It is
+          **not a replacement for 911**: nobody is monitoring the mesh as an emergency service.
+          If you can reach 911, call 911.
+
+      - id: names
+        q: "Should I use my real name?"
+        a: |
+          Up to you. Your display name is visible to everyone on the mesh. Many people use a
+          first name, a handle, or a ham call sign if they have one.
+
+  - id: repeaters
+    name: "Repeaters & property owners"
+    icon: tower
+    items:
+      - id: found-a-node
+        top: true
+        q: "I found a small box with an antenna. What is it?"
+        a: |
+          It's probably a **mesh repeater**, a small, low-power radio that relays text messages
+          for the community. It's harmless and doesn't record or listen to anything around it.
+          If it's on your property and you didn't expect it, or it looks damaged, let us know in
+          [Discord](https://discord.okimesh.org) and we'll find the owner. Please don't throw it
+          away.
+
+      - id: what-is-repeater
+        q: "What's a repeater, exactly?"
+        a: |
+          A radio placed somewhere high (a rooftop, tower, silo or hill) that listens for mesh
+          messages and passes them along. Every new repeater extends the network for everyone
+          around it. Most run on a small solar panel and battery.
+
+      - id: host-repeater
+        top: true
+        q: "Can I host a repeater on my property?"
+        a: |
+          Yes please! High spots with a clear view in many directions are gold: rooftops, towers,
+          silos, tall buildings and hilltops. A repeater is small, quiet and can run on its own
+          solar power. Reach out in [Discord](https://discord.okimesh.org) and we'll help plan
+          the install. Our partner
+          [Indiana Mesh Alliance](https://indianamesh.org) provides repeater hardware.
+
+      - id: interference
+        q: "Will a repeater interfere with my Wi-Fi, TV or other radios?"
+        a: |
+          No. Repeaters transmit tiny bursts at low power in the 902–928 MHz band, well away from
+          Wi-Fi, TV and cellular frequencies. It's the same band used by many everyday wireless
+          devices.
+
+      - id: own-repeater
+        q: "Should I put up my own repeater?"
+        a: |
+          Talk to us first. A repeater in the right spot helps everyone, but one in the wrong
+          spot (or with the wrong settings) can add noise. We'll help you pick a location and
+          settings that fit the network.
+
+  - id: community
+    name: "Community"
+    icon: people
+    items:
+      - id: who-runs
+        q: "Who runs OKI Mesh?"
+        a: |
+          Volunteers across the tri-state area. The OKI Mesh Alliance is a community of people
+          who build, host and maintain nodes, and it works alongside our
+          [regional partners](/partners/).
+
+      - id: get-help
+        q: "Where do I get help?"
+        a: |
+          Our [Discord](https://discord.okimesh.org) is the fastest way: friendly people, quick
+          answers. For step-by-step guides, see the [wiki](https://docs.okimesh.org/).
+
+      - id: contribute
+        q: "How can I help grow the mesh?"
+        a: |
+          Put a node on the air, host a repeater, help newcomers in Discord, or improve the
+          [wiki](https://docs.okimesh.org/) or this [website](https://github.com/OKI-Mesh).
+          Every radio on the air makes the network stronger.

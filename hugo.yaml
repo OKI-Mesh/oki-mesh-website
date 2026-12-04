@@ -65,6 +65,9 @@ menus:
   - name: "Partners"
     weight: 50
     url: "/partners/"
+  - name: "FAQ"
+    weight: 60
+    url: "/faq/"
 
 markup:
   goldmark:
