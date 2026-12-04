@@ -1,0 +1,26 @@
+{{/* Text beside a real phone screenshot.
+   {{< feature id="wardrive" label="03 · MAP THE MESH" tag="..." title="..." img="images/..." alt="..." button="..." url="..." >}}markdown{{< /feature >}} */}}
+<section class="section bg-surface/40 border-y border-border" {{ with .Get "id" }}id="{{ . }}"{{ end }}>
+  <div class="wrap">
+    {{ with .Get "label" }}<div class="seclabel"><span class="rule"></span>{{ . }}<span class="rule"></span>{{ with $.Get "tag" }}<span class="tag">{{ . }}</span>{{ end }}</div>{{ end }}
+    <div class="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-10 items-center">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-5">{{ .Get "title" }}</h2>
+        <div class="prose max-w-[56ch] text-muted [&_strong]:text-text [&_ul]:my-3">{{ .Inner | markdownify }}</div>
+        {{ with .Get "button" }}
+        <div class="flex flex-wrap border border-border w-fit mt-7">
+          <a href="{{ $.Get "url" | relURL }}" class="btn btn-primary">{{ . }}</a>
+          {{ with $.Get "button2" }}<a href="{{ $.Get "url2" | relURL }}" {{ if hasPrefix ($.Get "url2") "http" }}target="_blank" rel="noopener"{{ end }} class="btn btn-secondary">{{ . }}</a>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      <figure class="relative mx-auto w-full max-w-[300px]">
+        <div class="absolute -inset-8 bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-signal)_22%,transparent),transparent_65%)] pointer-events-none" aria-hidden="true"></div>
+        <div class="relative rounded-[26px] border-[5px] border-[#0b1220] bg-[#0b1220] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,.9),0_0_0_1px_var(--color-border-bright)]">
+          <img src="{{ .Get "img" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" class="block w-full h-auto" />
+        </div>
+        {{ with .Get "caption" }}<figcaption class="relative mt-3 font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint text-center">{{ . }}</figcaption>{{ end }}
+      </figure>
+    </div>
+  </div>
+</section>

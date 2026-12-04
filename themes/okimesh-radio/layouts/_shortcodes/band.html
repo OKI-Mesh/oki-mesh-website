@@ -1,0 +1,19 @@
+{{/* Full-bleed image band: one big statement over a real picture.
+   {{< band img="images/..." alt="..." eyebrow="..." title="..." button="..." url="..." >}}Short text{{< /band >}} */}}
+{{ $img := .Get "img" }}
+<section class="relative border-y border-border overflow-hidden">
+  <img src="{{ $img | relURL }}" alt="{{ .Get "alt" }}" loading="lazy"
+    class="block w-full h-[clamp(440px,50vw,640px)] object-cover object-[50%_55%]" />
+  <div class="absolute inset-0 bg-linear-to-t from-bg via-bg/75 sm:via-bg/40 to-transparent"></div>
+  <div class="absolute inset-0 bg-linear-to-r from-bg/80 via-transparent to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0">
+    <div class="wrap pb-[clamp(24px,4vw,48px)]">
+      {{ with .Get "eyebrow" }}<p class="font-mono text-xs text-signal tracking-[0.18em] mb-3">{{ . }}</p>{{ end }}
+      <p class="text-[clamp(1.8rem,4.2vw,3.4rem)] font-bold tracking-tight leading-[1.05] max-w-[20ch] mb-5">{{ .Get "title" }}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        {{ with .Inner }}<p class="text-muted max-w-[46ch]">{{ . | markdownify | plainify }}</p>{{ end }}
+        {{ with .Get "button" }}<a href="{{ $.Get "url" | relURL }}" {{ if hasPrefix ($.Get "url") "http" }}target="_blank" rel="noopener"{{ end }} class="btn btn-primary">{{ . }}</a>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>
