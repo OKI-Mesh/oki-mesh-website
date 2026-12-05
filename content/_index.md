@@ -74,6 +74,8 @@ Those red squares tell us exactly where the next repeater should go. No guessing
   title="Put a node on the air."
   primary="JOIN THE CHAT →"
   primary_url="https://discord.okimesh.org"
+  secondary="GET STARTED"
+  secondary_url="/getting-started/"
 >}}
 The fastest way in is the chat — ask questions, watch the live node map, and get help
 flashing your first radio. No experience needed.

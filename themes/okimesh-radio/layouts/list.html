@@ -1,17 +1,20 @@
 {{ define "main" }}
-<section class="page">
+<section class="py-[clamp(46px,7vw,78px)] overflow-x-clip">
   <div class="wrap">
-    <div class="page-head">
-      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
-      <h1>{{ .Title }}</h1>
-      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="max-w-[70ch] mb-9">
+      {{ with .Params.eyebrow }}<p class="font-mono text-xs text-signal tracking-[0.18em] uppercase mb-3">{{ . }}</p>{{ end }}
+      <h1 class="text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight">{{ .Title }}</h1>
+      {{ with .Content }}<div class="prose mt-5">{{ . }}</div>{{ end }}
     </div>
-    <div class="post-list">
+    <div class="grid gap-px bg-border border border-border">
       {{ range .Pages.ByDate.Reverse }}
-        <a class="post-row" href="{{ .RelPermalink }}">
-          {{ if not .Date.IsZero }}<span class="date">{{ .Date.Format "Jan 2, 2006" }}</span>{{ end }}
-          <span class="t">{{ .Title }}{{ with .Description }}<span>{{ . }}</span>{{ end }}</span>
-        </a>
+      <a href="{{ .RelPermalink }}" class="group bg-bg-2 hover:bg-surface transition-colors p-5 grid gap-1 md:grid-cols-[140px_1fr] md:gap-6">
+        <span class="font-mono text-xs text-faint pt-1">{{ if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</span>
+        <span>
+          <span class="block text-lg font-semibold text-text group-hover:text-signal">{{ .Title }}</span>
+          {{ with .Description }}<span class="block text-muted text-sm mt-1">{{ . }}</span>{{ end }}
+        </span>
+      </a>
       {{ end }}
     </div>
   </div>
