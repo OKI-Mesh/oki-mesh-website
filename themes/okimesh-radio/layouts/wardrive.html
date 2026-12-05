@@ -54,12 +54,14 @@
         <span class="absolute left-[30%] top-[46%] translate-x-[22px] translate-y-[22px] w-3 h-3 rounded-full bg-amber shadow-[0_0_14px_var(--color-amber)]"></span>
 
         <div class="absolute right-[6%] top-[9%] w-[36%] sm:w-[34%] rounded-[22px] border-[5px] border-[#0b1220] bg-[#0b1220] shadow-[0_30px_60px_-20px_rgba(0,0,0,.9),0_0_0_1px_var(--color-border-bright),0_0_60px_-20px_var(--color-signal)] overflow-hidden">
-          <img src="{{ "images/map-the-mesh/app-session.webp" | relURL }}" width="600" height="1181"
-            alt="A real wardriving session in the MeshMapper app: 74 pings plotted along a drive, green and cyan near town, red in a dead zone"
-            class="block w-full h-auto" />
+          <video class="wd-video block w-full h-auto" width="384" height="790" autoplay muted loop playsinline preload="metadata"
+            poster="{{ "images/map-the-mesh/wardrive-timelapse-poster.webp" | relURL }}"
+            aria-label="Time-lapse of a real wardriving drive in the MeshMapper app near Batesville, Indiana: pings appear along the road as green, cyan and purple dots while the upload counter climbs">
+            <source src="{{ "images/map-the-mesh/wardrive-timelapse.mp4" | relURL }}" type="video/mp4" />
+          </video>
         </div>
 
-        <span class="absolute bottom-3 left-4 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">ONE DRIVE · 74 PINGS · 910.525 MHz</span>
+        <span class="absolute bottom-3 left-4 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">REAL DRIVE · 5 MIN AT 16× · 910.525 MHz</span>
       </figure>
 
     </div>
@@ -468,4 +470,11 @@
     </div>
   </div>
 </section>
+<script>
+{
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.wd-video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+}
+</script>
 {{ end }}
