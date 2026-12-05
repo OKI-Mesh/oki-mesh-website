@@ -1,0 +1,168 @@
+{{ define "main" }}
+{{ $d := hugo.Data.networkview }}
+{{ $cs := index site.Params.maps "corescope" }}
+
+{{/* ---------- HERO ---------- */}}
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[.35] pointer-events-none"
+    style="background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);"></div>
+  <div class="wrap relative py-[clamp(40px,7vw,88px)]">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-5">{{ $d.hero.eyebrow }}</p>
+        <h1 class="text-[clamp(2.6rem,6.2vw,5rem)] font-bold leading-[0.96] tracking-tight mb-6">
+          {{ $d.hero.headline_pre }}
+          <span class="block text-signal">{{ $d.hero.headline_accent }}</span>
+        </h1>
+        <p class="text-muted text-lg max-w-[50ch] mb-8">{{ $d.hero.lede }}</p>
+        <div class="flex flex-wrap border border-border w-fit">
+          <a href="#live" class="btn btn-primary">OPEN LIVE VIEW ↓</a>
+          <a href="#guide" class="btn btn-secondary">WHAT AM I SEEING?</a>
+        </div>
+      </div>
+      <div class="relative border border-border aspect-square bg-bg-2/60">
+        <div class="before:absolute before:top-0 before:left-0 before:w-2.25 before:h-2.25 before:border-t before:border-l before:border-signal after:absolute after:bottom-0 after:right-0 after:w-2.25 after:h-2.25 after:border-b after:border-r after:border-signal">
+          <span class="absolute top-2 left-3 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">
+            <b class="text-signal">NODE_GRAPH</b> // LIVE · <span id="net-stat">linking…</span>
+          </span>
+          {{ partial "netgraph.html" (dict "mode" "hero") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "stats.html" . }}
+
+{{/* ---------- LIVE ---------- */}}
+<section class="section" id="live">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>01 · LIVE VIEW<span class="rule"></span><span class="tag">CORESCOPE</span></div>
+    <div class="border border-border">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-bg-2 border-b border-border font-mono text-xs">
+        <span class="text-faint"><span class="text-signal animate-pulse">●</span> MAP.OKIMESH.ORG · LIVE</span>
+        <a href="{{ $cs }}" target="_blank" rel="noopener" class="text-muted hover:text-signal transition-colors">OPEN FULL SCREEN →</a>
+      </div>
+      <div class="w-full h-[72vh] min-h-[440px] max-h-[820px]">
+        <iframe src="{{ $cs }}" title="OKI Mesh live network view on CoreScope" loading="lazy" class="w-full h-full border-0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-border border border-border">
+      {{ range $d.views }}
+      <a href="{{ $d.base }}/{{ .hash }}" target="_blank" rel="noopener" class="group bg-bg-2 p-4 hover:bg-surface transition-colors">
+        <span class="block font-mono text-xs tracking-[0.14em] text-signal mb-1">{{ .label | upper }} →</span>
+        <span class="block text-[0.82rem] text-muted leading-snug">{{ .text }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ---------- WHAT YOU'RE SEEING ---------- */}}
+<section class="section bg-surface/40 border-y border-border" id="guide">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>02 · WHAT YOU'RE SEEING<span class="rule"></span><span class="tag">4 KINDS OF NODE</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">Who's on the air.</h2>
+        <p class="text-muted mb-6">Every dot is a radio. Here's what each kind does, and what the status words mean.</p>
+        <dl class="border border-border divide-y divide-border">
+          {{ range $d.status }}
+          <div class="bg-bg-2 px-4 py-3">
+            <dt class="font-semibold">{{ .term }}</dt>
+            <dd class="text-sm text-muted mt-0.5">{{ .text }}</dd>
+          </div>
+          {{ end }}
+        </dl>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border self-start">
+        {{ range $i, $r := $d.roles }}
+        <div class="bg-bg-2 p-6">
+          <span class="w-11 h-11 mb-4 flex items-center justify-center border border-border-bright text-signal">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {{ if eq $i 0 }}<rect x="7" y="9" width="10" height="12" rx="2"/><path d="M14 9V3M10 15h4"/>
+              {{ else if eq $i 1 }}<path d="M12 7v-3M8 21l4-14 4 14M9.5 15h5M6 6a8 8 0 0 1 12 0"/>
+              {{ else if eq $i 2 }}<rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21h8M8 9h8M8 13h5"/>
+              {{ else }}<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>{{ end }}
+            </svg>
+          </span>
+          <h3 class="text-xl font-semibold mb-2">{{ $r.name }}</h3>
+          <p class="text-muted text-sm">{{ $r.text }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- PACKET TYPES ---------- */}}
+<section class="section">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>03 · PACKET TYPES<span class="rule"></span><span class="tag">{{ len $d.packets }} KINDS</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 items-start">
+      <div>
+        <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">Decode the feed.</h2>
+        <p class="text-muted">The Live and Packets views label every packet with one of these types.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
+        {{ range $d.packets }}
+        <div class="bg-bg-2 px-5 py-4 flex items-baseline gap-4">
+          <span class="font-mono text-xs tracking-[0.1em] text-signal border border-border-bright px-2 py-1 shrink-0 min-w-[7.5rem] text-center">{{ .name | upper }}</span>
+          <span class="text-sm text-muted">{{ .text }}</span>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- TRY THIS ---------- */}}
+<section class="section bg-surface/40 border-y border-border">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>04 · TRY THIS<span class="rule"></span><span class="tag">4 THINGS</span></div>
+    <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-8">Four things to try right now.</h2>
+    <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-border border border-border">
+      {{ range $i, $t := $d.tips }}
+      <li class="bg-bg-2 p-6 flex flex-col">
+        <span class="w-11 h-11 rounded-full border-2 border-signal font-mono text-signal flex items-center justify-center mb-4">{{ printf "%02d" (add $i 1) }}</span>
+        <h3 class="text-xl font-semibold mb-2">{{ $t.title }}</h3>
+        <p class="text-muted text-[0.95rem] flex-1">{{ $t.text }}</p>
+        <a href="{{ $d.base }}/{{ $t.hash }}" target="_blank" rel="noopener" class="mt-5 self-start font-mono text-[0.7rem] uppercase tracking-[0.12em] border border-border-bright px-3 py-2 text-signal hover:bg-signal hover:text-on-signal transition-colors">Open on CoreScope →</a>
+      </li>
+      {{ end }}
+    </ol>
+    <p class="mt-5 text-sm text-muted">Want the full tour? {{ range $i, $l := $d.learn }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}" target="_blank" rel="noopener" class="text-signal underline underline-offset-2">{{ $l.label }}</a>{{ end }}</p>
+  </div>
+</section>
+
+{{/* ---------- TWO MAPS + CTA ---------- */}}
+<section class="py-[clamp(56px,9vw,98px)]" id="join">
+  <div class="wrap">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border mb-10">
+      <a href="{{ "coverage/" | relURL }}" class="group bg-bg-2 p-6 hover:bg-surface transition-colors">
+        <p class="font-mono text-xs tracking-[0.16em] text-faint mb-2">MESHMAPPER</p>
+        <p class="text-xl font-semibold mb-2">Coverage map</p>
+        <p class="text-muted text-sm">Where messages actually get through, built from members' drives.</p>
+        <p class="font-mono text-xs text-faint group-hover:text-signal mt-4">OPEN →</p>
+      </a>
+      <div class="bg-bg-2 p-6">
+        <p class="font-mono text-xs tracking-[0.16em] text-signal mb-2">CORESCOPE · YOU'RE HERE</p>
+        <p class="text-xl font-semibold mb-2">Network view</p>
+        <p class="text-muted text-sm">Who's on the air right now, and every packet they send.</p>
+      </div>
+    </div>
+    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-bg overflow-hidden">
+      <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" alt="" aria-hidden="true" loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover object-[55%_55%] opacity-35 pointer-events-none" />
+      <div class="absolute inset-0 bg-linear-to-r from-bg via-bg/85 to-bg/30 pointer-events-none"></div>
+      <span class="absolute top-3 right-4 font-mono text-[0.7rem] text-signal tracking-widest">● TX</span>
+      <h2 class="relative text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch]">Be one of the dots.</h2>
+      <p class="relative text-muted max-w-[52ch] mb-7">Get a radio on the air in about 25 minutes, then come find yourself on the map.</p>
+      <div class="relative flex flex-wrap border border-border w-fit">
+        <a href="{{ "getting-started/" | relURL }}" class="btn btn-primary">GET ON THE MESH →</a>
+        <a href="https://discord.okimesh.org" target="_blank" rel="noopener" class="btn btn-secondary">JOIN THE CHAT</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

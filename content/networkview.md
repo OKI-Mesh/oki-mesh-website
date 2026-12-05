@@ -1,14 +1,9 @@
 ---
 title: "Live Network View"
-eyebrow: "Watch our network in action"
-description: "Current node and repeater coverage across the Tri-State."
+description: "Watch OKI Mesh live: every node, repeater and message across Ohio, Kentucky and Indiana, with a guide to what you're seeing."
+layout: "networkview"
 menus:
     main:
         weight: 30
         name: "Network View"
 ---
-
-{{< map type="corescope" >}}
-
-**Want to fill a gap?** High spots — water towers, ridgelines, tall rooftops —
-make the biggest difference. Reach out if you can host a repeater.
