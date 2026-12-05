@@ -1,7 +1,10 @@
 baseURL: "https://okimesh.org/"
 title: "OKI Mesh"
+languageCode: "en-US"
 theme: "okimesh-radio"
 enableRobotsTXT: true
+# No tags/categories in use: don't publish empty taxonomy pages
+disableKinds: ["taxonomy", "term"]
 
 params:
   maps:
@@ -13,7 +16,7 @@ params:
     headline_accent: "whole region carries."
     band: "910.525 MHz"
     coordinates: "39.1055° N, 84.8201° W"
-    lede: "OKIMesh is a volunteer-run <b>LoRa mesh</b> across Indiana, Ohio, and Kentucky — messaging that keeps working when the internet and cell network don't. No towers, no servers, no monthly bill."
+    lede: "OKI Mesh is a volunteer-run <b>MeshCore LoRa mesh</b> across Ohio, Kentucky, and Indiana — messaging that keeps working when the internet and cell network don't. No towers, no servers, no monthly bill."
     actions:
       - label: "GET STARTED →"
         url: "getting-started/"
@@ -31,12 +34,34 @@ params:
         abbreviation: "KY"
       - name: "Indiana"
         abbreviation: "IN"
-  description: "Off-grid LoRa mesh network for Greater Cincinnati and the Tri-State (Ohio, Kentucky, Indiana). Powered by MeshCore."
+  description: "OKI Mesh is the volunteer-run MeshCore LoRa mesh for Ohio, Kentucky and Indiana around Greater Cincinnati: off-grid texting with no cell service or internet."
   region: "Ohio · Kentucky · Indiana"
   
   footerTagline: "Built for resilient communications."
-  # ogImage: "img/social-card.jpg"   # drop a 1200x630 image in static/img/
-  favicon: "images/favicon.png"
+  # Default share image (1200x630 JPG in static/). Pages can override with ogImage: in front matter.
+  ogImage: "images/og/og-okimesh.jpg"
+  ogImageAlt: "OKI Mesh: off-grid texting for the tri-state, over a coverage map of Ohio, Kentucky and Indiana"
+  favicon: "favicon.ico"
+
+  # Search engines: titles, structured data (see layouts/_partials/schema.html)
+  seo:
+    homeTitle: "OKI Mesh: MeshCore Mesh Network for Ohio, Kentucky & Indiana"
+    locale: "en_US"
+    alternateNames:
+      - "OKIMesh"
+      - "OKI Mesh Alliance"
+      - "Ohio Kentucky Indiana Mesh"
+    areaServed:
+      - name: "Ohio"
+      - name: "Kentucky"
+      - name: "Indiana"
+    knowsAbout:
+      - "MeshCore"
+      - "LoRa"
+      - "Mesh networking"
+      - "Off-grid communications"
+    sameAs:
+      - "https://docs.okimesh.org/"
 
   # extraHeadLinks: []  # any extra stylesheet URLs
 

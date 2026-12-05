@@ -1,8 +1,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+{{- /* Title: front matter `seoTitle` wins; otherwise "Page · Site" (home uses site.Params.seo.homeTitle). */ -}}
+{{- $seo := site.Params.seo -}}
+{{- $title := "" -}}
+{{- with .Params.seoTitle -}}{{ $title = . }}
+{{- else -}}{{- if .IsHome -}}{{ $title = $seo.homeTitle | default site.Title }}{{- else -}}{{ $title = printf "%s · %s" .Title site.Title }}{{- end -}}
+{{- end -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $is404 := eq .Kind "404" -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}" />
+{{ if or $is404 .Params.noindex }}<meta name="robots" content="noindex, follow" />
+{{ else }}<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="{{ .Permalink }}" />{{ end }}
 <meta name="theme-color" content="#081320" />
+<link rel="icon" href="{{ site.Params.favicon | default "favicon.ico" | relURL }}" sizes="any" />
+{{ with resources.Get "images/logo-mark.svg" }}<link rel="icon" href="{{ .RelPermalink }}" type="image/svg+xml" />{{ end }}
 
 <!-- apply saved color theme before paint (no flash) -->
 <script>
@@ -14,17 +27,31 @@
   })();
 </script>
 
-<!-- Open Graph -->
-<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-<meta property="og:description"
-  content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+<!-- Open Graph / social -->
+{{- $og := site.Params.ogImage -}}{{- $ogAlt := site.Params.ogImageAlt -}}
+{{- with .Params.ogImage }}{{ $og = . }}{{ $ogAlt = $.Params.ogImageAlt | default $.Title }}{{ end }}
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:locale" content="{{ $seo.locale | default "en_US" }}" />
 <meta property="og:type" content="website" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
-{{ $og := site.Params.ogImage }}{{ with .Params.ogImage }}{{ $og = . }}{{ end }}
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
 {{ with $og }}
 <meta property="og:image" content="{{ . | absURL }}" />
+{{ with $ogAlt }}<meta property="og:image:alt" content="{{ . }}" />
+<meta name="twitter:image:alt" content="{{ . }}" />{{ end }}
+{{ $file := path.Join "static" . }}{{ if fileExists $file }}{{ with images.Config $file }}
+<meta property="og:image:width" content="{{ .Width }}" />
+<meta property="og:image:height" content="{{ .Height }}" />{{ end }}{{ end }}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="{{ . | absURL }}" />{{ end }}
+<meta name="twitter:image" content="{{ . | absURL }}" />
+{{ else }}
+<meta name="twitter:card" content="summary" />
+{{ end }}
+
+{{ if not $is404 }}{{ partial "schema.html" (dict "page" . "title" $title "desc" $desc) }}{{ end }}
 
 <!-- fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +60,7 @@
   href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
   rel="stylesheet" />
 
-<!-- styles: plain CSS, no Node/Tailwind required -->
+<!-- styles: Tailwind v4 via Hugo's css.TailwindCSS -->
 {{ with resources.Get "css/main.css" | css.TailwindCSS }}
 {{ $css := . }}
 {{ if hugo.IsProduction }}

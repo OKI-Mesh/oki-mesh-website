@@ -1,6 +1,6 @@
 ---
-title: "OKIMesh"
-description: "Off-grid LoRa mesh network for the OKI tri-state. Powered by MeshCore."
+title: "OKI Mesh"
+description: "OKI Mesh is the volunteer-run MeshCore LoRa mesh for Ohio, Kentucky and Indiana around Greater Cincinnati: off-grid texting with no cell service or internet."
 ---
 
 {{< block id="mission" label="00 · MISSION" tag="DIRECTIVE" variant="directive" >}}
