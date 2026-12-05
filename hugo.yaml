@@ -8,6 +8,8 @@ params:
     corescope: https://map.okimesh.org/#/live
     meshmapper: https://meshmapper.okimesh.org
   api_server: https://map.okimesh.org
+  # Production builds snapshot this for the network graph fallback (see _partials/netgraph.html)
+  networkApi: https://map.okimesh.org/api/analytics/neighbor-graph
   home:
     headline_pre: "A radio network the "
     headline_accent: "whole region carries."

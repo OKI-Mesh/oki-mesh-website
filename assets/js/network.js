@@ -9,6 +9,10 @@
   const STATS_API = BASE + "/api/stats";
   const HERO_LIMIT = 42;
 
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
   function cssVar(n) {
     return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   }
@@ -97,7 +101,7 @@
           tip.style("opacity", 1)
              .style("left", (ev.offsetX + 14) + "px")
              .style("top",  (ev.offsetY + 10) + "px")
-             .html(`<b>${d.name || "(unnamed)"}</b><span>${d.role || "node"} · ${d.neighbor_count || 0} links</span>`);
+             .html(`<b>${esc(d.name || "(unnamed)")}</b><span>${esc(d.role || "node")} · ${esc(d.neighbor_count || 0)} links</span>`);
         })
         .on("mouseleave", () => tip.style("opacity", 0));
     }
