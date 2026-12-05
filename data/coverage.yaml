@@ -1,0 +1,109 @@
+# Content for /coverage/. Layout: themes/okimesh-radio/layouts/coverage.html
+
+hero:
+  eyebrow: "COVERAGE // WHERE WE REACH"
+  headline_pre: "Where the mesh"
+  headline_accent: "reaches today."
+  lede: "Every square on this map is a real test from a member's radio. Green is solid coverage. Red is where the next repeater should go, and where you can help."
+  facts: "LIVE FROM MESHMAPPER · OH / KY / IN · 910.525 MHz"
+
+maps:
+  - name: "Coverage map"
+    tool: "MeshMapper"
+    url_param: "meshmapper"
+    text: "Where messages actually get through, built from members' drives. Use it to see if the mesh reaches your area."
+  - name: "Network view"
+    tool: "CoreScope"
+    url: "/networkview/"
+    text: "Live nodes, repeaters and packets as they happen. Use it to see who's on the air right now."
+
+host:
+  title: "Got a high spot? Host a repeater."
+  lede: "One repeater in the right place can turn a whole stretch of red into green. The best sites are high, with a clear view in many directions."
+  sites:
+    - title: "Water towers & tall buildings"
+      text: "Height beats everything. If you know who manages one, ask."
+    - title: "Ridgelines & hilltops"
+      text: "Natural height with a view over the valleys below."
+    - title: "Silos, barns & farm towers"
+      text: "Common across the region and often the tallest thing for miles."
+    - title: "Rooftops with a clear view"
+      text: "A home or business roof can cover a neighborhood."
+  needs:
+    - "A small weatherproof box with a radio and antenna"
+    - "Power, or a small solar panel and battery"
+    - "No internet connection needed"
+  steps:
+    - title: "Check the map"
+      text: "Look for red or empty squares near your site. That's where a repeater helps most."
+    - title: "Tell us about the site"
+      text: "Post in Discord with the area, height, how far you can see, whether there's power, and what's around it."
+    - title: "Plan it together"
+      text: "Hardware is up to whoever installs it. The community will help you pick gear and settings that fit the network."
+
+cta:
+  title: "Fill in the map."
+  body: "Drive it, host it, or just tell us where coverage is missing. Every bit helps."
+  primary: "JOIN THE CHAT →"
+  primary_url: "https://discord.okimesh.org"
+  secondary: "MAP THE MESH"
+  secondary_url: "/map-the-mesh/"
+
+band:
+  eyebrow: "THE GAPS"
+  title: "Every red road is an invitation."
+  text: "Red squares are places someone tried and the mesh didn't answer. One well-placed repeater can fill a lot of them."
+
+# "How far can it see?" calculator. Range uses the radio-horizon rule of thumb:
+# miles ≈ 1.41 × (√repeater_ft + √handheld_ft), best case over open ground.
+horizon:
+  handheld_ft: 5
+  min_ft: 10
+  max_ft: 300
+  start_ft: 60
+  presets:
+    - { label: "Rooftop", ft: 25 }
+    - { label: "Silo", ft: 70 }
+    - { label: "Water tower", ft: 120 }
+    - { label: "Hilltop mast", ft: 250 }
+
+# "Is my spot good?" site check. Each choice has points; the total picks a verdict.
+check:
+  questions:
+    - id: type
+      q: "What kind of spot is it?"
+      choices:
+        - { label: "Rooftop", pts: 1 }
+        - { label: "Silo or farm tower", pts: 2 }
+        - { label: "Water tower or tall building", pts: 3 }
+        - { label: "Hilltop or ridge", pts: 3 }
+        - { label: "Something else", pts: 1 }
+    - id: height
+      q: "How high above everything around it?"
+      choices:
+        - { label: "Under 15 ft", pts: 0 }
+        - { label: "15–40 ft", pts: 1 }
+        - { label: "40–100 ft", pts: 2 }
+        - { label: "Over 100 ft", pts: 3 }
+    - id: view
+      q: "How open is the view?"
+      choices:
+        - { label: "Blocked most ways", pts: 0 }
+        - { label: "Open in 1–2 directions", pts: 1 }
+        - { label: "Open most ways", pts: 3 }
+    - id: power
+      q: "Power?"
+      choices:
+        - { label: "Outlet nearby", pts: 2 }
+        - { label: "Good sun for solar", pts: 2 }
+        - { label: "Not sure", pts: 0 }
+    - id: permission
+      q: "Can you put something there?"
+      choices:
+        - { label: "It's my property", pts: 2 }
+        - { label: "I can ask the owner", pts: 1 }
+        - { label: "Not sure", pts: 0 }
+  verdicts:
+    - { min: 10, title: "Great candidate", text: "This could fill a real gap. Post it in Discord and let's plan it." }
+    - { min: 6, title: "Worth a look", text: "Could work well. The community can help check it against the map." }
+    - { min: 0, title: "Tough spot", text: "Height and a clear view matter most. Know anywhere taller nearby? It's still worth asking." }

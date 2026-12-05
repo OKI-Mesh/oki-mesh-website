@@ -18,7 +18,7 @@ education, experimentation, and collaborative volunteerism.
 {{< /block >}}
 
 {{< cards id="start" label="01 · START HERE" tag="4 ENTRIES" >}}
-{{< card id="0x01" title="How mesh works" url="/getting-started/" more="LEARN" >}}
+{{< card id="0x01" title="How mesh works" url="/#what" more="LEARN" >}}
 LoRa, hops, and why coverage grows as people join — no infrastructure required.
 {{< /card >}}
 {{< card id="0x02" title="Build a node" url="/getting-started/" more="SETUP" >}}
@@ -32,6 +32,15 @@ Leave your radio on while you drive. The MeshMapper app turns every trip into co
 {{< /card >}}
 {{< /cards >}}
 
+{{< band img="images/map-the-mesh/oki-region-map.webp"
+  alt="MeshMapper coverage across Ohio, Kentucky and Indiana: thousands of green, cyan and red squares along the roads people have driven"
+  eyebrow="THE OKI MAP TODAY"
+  title="Three states, built one radio at a time."
+  button="SEE COVERAGE →"
+  url="/coverage/" >}}
+Every square on this map is a real test from someone's radio. Green is solid coverage; red is where the next repeater should go.
+{{< /band >}}
+
 {{< block id="what" label="02 · WHAT IS IT" >}}
 ## Infrastructure nobody owns.
 
@@ -40,13 +49,28 @@ the whole network gets a little stronger — there's no center to fail and nothi
 subscribe to.
 
 - **No infrastructure.** Works during outages — no power grid, cell, or internet required.
-- **Encrypted by default.** Direct messages and channels are secured end to end.
+- **Private where it counts.** Direct messages are end-to-end encrypted. The Public channel is open to everyone, like a town square.
 - **Cheap to join.** A capable node costs under $50 and sips battery.
 - **Community-run.** Volunteer-owned and fully open. Coverage grows node by node.
 {{< /block >}}
 
+{{< feature id="wardrive" label="03 · MAP THE MESH" tag="WARDRIVE"
+  title="Your commute can grow the network."
+  img="images/map-the-mesh/app-session.webp"
+  alt="A real wardriving session in the MeshMapper app: 74 pings along a drive, green near town and red in a dead zone"
+  caption="One real drive · 74 pings"
+  button="START WARDRIVING →" url="/map-the-mesh/"
+  button2="HOW IT WORKS" url2="/map-the-mesh/#decoder" >}}
+Leave your radio on while you drive. The free **MeshMapper** app sends tiny test pings and paints every road you take: **green** where the mesh hears you, **red** where it doesn't yet.
+
+Those red squares tell us exactly where the next repeater should go. No guessing.
+{{< /feature >}}
+
+{{< faqteaser id="questions" label="04 · QUESTIONS" title="Good questions." >}}
+
 {{< cta
   id="join"
+  bg="images/map-the-mesh/oki-region-map.webp"
   title="Put a node on the air."
   primary="JOIN THE CHAT →"
   primary_url="https://discord.okimesh.org"

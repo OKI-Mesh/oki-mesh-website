@@ -1,20 +1,24 @@
 {{ $id := .Get "id" | default "join" }}
 
 <section class="py-[clamp(56px,9vw,98px)]" id="{{ $id }}">
-  <div class="max-w-(--maxw) mx-auto px-[clamp(20px,4vw,56px)]">
+  <div class="wrap">
 
-    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-linear-to-br from-surface to-bg">
+    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative overflow-hidden {{ if .Get "bg" }}bg-bg{{ else }}bg-linear-to-br from-surface to-bg{{ end }}">
+      {{ with .Get "bg" }}
+      <img src="{{ . | relURL }}" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[55%_55%] opacity-35 pointer-events-none" />
+      <div class="absolute inset-0 bg-linear-to-r from-bg via-bg/85 to-bg/30 pointer-events-none"></div>
+      {{ end }}
       <span class="absolute top-3 right-4 font-mono text-[0.7rem] text-signal tracking-widest">● TX</span>
 
       {{ with .Get "title" }}
-      <h2 class="text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch]">{{ . }}</h2>
+      <h2 class="relative text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch]">{{ . }}</h2>
       {{ end }}
 
       {{ with .Inner }}
-      <p class="text-muted max-w-[52ch] mb-7">{{ . | markdownify | plainify }}</p>
+      <p class="relative text-muted max-w-[52ch] mb-7">{{ . | markdownify | plainify }}</p>
       {{ end }}
 
-      <div class="flex border border-border w-fit">
+      <div class="relative flex border border-border w-fit">
         {{ with .Get "primary" }}
         <a href="{{ $.Get "primary_url" | default "#" }}"
           class="font-mono text-sm px-6 py-3 bg-signal text-on-signal font-semibold hover:bg-text transition-colors">

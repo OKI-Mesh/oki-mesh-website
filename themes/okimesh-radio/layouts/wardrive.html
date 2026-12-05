@@ -3,22 +3,13 @@
 {{ $map := index site.Params.maps "meshmapper" }}
 
 <style>
-  /* Map the Mesh landing page: hero trail animation */
-  .wd-sq { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wd-pop 9s infinite; }
-  @keyframes wd-pop {
-    0% { opacity: 0; transform: scale(.4); }
-    4% { opacity: .95; transform: scale(1.15); }
-    8% { opacity: .9; transform: scale(1); }
-    88% { opacity: .9; }
-    96%, 100% { opacity: 0; }
-  }
+  /* Map the Mesh landing page animations */
   .wd-ping { transform-box: fill-box; transform-origin: center; animation: wd-ping 1.8s ease-out infinite; }
   @keyframes wd-ping { 0% { opacity: .7; transform: scale(.3); } 100% { opacity: 0; transform: scale(2.4); } }
   .wd-dash { animation: wd-dash 1.2s linear infinite; }
   @keyframes wd-dash { to { stroke-dashoffset: -22; } }
   @media (prefers-reduced-motion: reduce) {
-    .wd-sq { animation: none; opacity: .9; }
-    .wd-ping, .wd-dash, .wd-car { animation: none; }
+    .wd-ping, .wd-dash { animation: none; }
   }
   .wd-faq summary::-webkit-details-marker { display: none; }
   .wd-faq[open] .wd-plus { transform: rotate(45deg); }
@@ -48,64 +39,29 @@
         <p class="font-mono text-[0.7rem] text-faint tracking-[0.14em] mt-6">FREE APP · ANDROID + IOS · ANY MESHCORE COMPANION</p>
       </div>
 
-      {{/* Animated trail: a car drives a road and paints coverage squares */}}
-      <figure class="relative border border-border bg-bg-2/80 aspect-[4/3]">
-        <span class="absolute top-2 left-3 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">
-          <b class="text-signal">LIVE_TRAIL</b> // WARDRIVE · HYBRID
+      {{/* Real map + a real drive on a phone */}}
+      <figure class="relative aspect-square sm:aspect-[6/5] border border-border overflow-hidden bg-bg-2">
+        <img src="{{ "images/map-the-mesh/oki-core-map.webp" | relURL }}" alt="" aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover scale-110 opacity-60" />
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,transparent_20%,var(--color-bg)_95%)]"></div>
+        <div class="absolute inset-0 bg-linear-to-r from-bg/70 via-transparent to-transparent"></div>
+
+        <span class="absolute top-3 left-4 font-mono text-[0.66rem] text-text/80 tracking-[0.16em] z-10 bg-bg/70 px-2 py-1">
+          <b class="text-signal">● LIVE MAP</b> // OKI REGION
         </span>
-        <span class="absolute bottom-2 right-3 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">OKIMESH · 910.525 MHz</span>
-        <svg viewBox="0 0 480 360" class="w-full h-full" role="img"
-          aria-label="A car drives along a road while coverage squares appear behind it: green where repeaters heard it, orange where they didn't, and red in a dead zone.">
-          <defs>
-            <radialGradient id="wd-glow"><stop offset="0" stop-color="var(--color-signal)" stop-opacity=".45"/><stop offset="1" stop-color="var(--color-signal)" stop-opacity="0"/></radialGradient>
-          </defs>
 
-          {{/* terrain + towers */}}
-          <path d="M0 300 Q90 250 170 270 T330 230 T480 250 V360 H0Z" fill="var(--color-surface)" opacity=".7"/>
-          <g stroke="var(--color-muted)" stroke-width="2" fill="none" stroke-linecap="round">
-            <path d="M112 196 L104 228 M112 196 L120 228 M107 214 L117 214"/>
-            <path d="M372 150 L362 190 M372 150 L382 190 M366 172 L378 172"/>
-          </g>
-          <line x1="112" y1="196" x2="112" y2="150" stroke="var(--color-signal)" stroke-width="3"/>
-          <line x1="372" y1="150" x2="372" y2="104" stroke="var(--color-signal)" stroke-width="3"/>
-          <circle cx="112" cy="150" r="5" fill="var(--color-signal)"/><circle cx="372" cy="104" r="5" fill="var(--color-signal)"/>
-          <circle cx="112" cy="150" r="9" fill="none" stroke="var(--color-signal)" class="wd-ping"/>
-          <circle cx="372" cy="104" r="9" fill="none" stroke="var(--color-signal)" class="wd-ping" style="animation-delay:.9s"/>
+        <span class="wd-ping absolute left-[30%] top-[46%] w-14 h-14 rounded-full border-2 border-signal"></span>
+        <span class="absolute left-[30%] top-[46%] translate-x-[22px] translate-y-[22px] w-3 h-3 rounded-full bg-amber shadow-[0_0_14px_var(--color-amber)]"></span>
 
-          {{/* road */}}
-          <path id="wd-road" d="M20 320 C90 300 80 250 150 245 S250 290 300 250 S380 170 460 160"
-            fill="none" stroke="var(--color-border-bright)" stroke-width="16" stroke-linecap="round" opacity=".55"/>
-          <path d="M20 320 C90 300 80 250 150 245 S250 290 300 250 S380 170 460 160"
-            fill="none" stroke="var(--color-faint)" stroke-width="1.5" stroke-dasharray="8 14" class="wd-dash"/>
+        <div class="absolute right-[6%] top-[9%] w-[36%] sm:w-[34%] rounded-[22px] border-[5px] border-[#0b1220] bg-[#0b1220] shadow-[0_30px_60px_-20px_rgba(0,0,0,.9),0_0_0_1px_var(--color-border-bright),0_0_60px_-20px_var(--color-signal)] overflow-hidden">
+          <video class="wd-video block w-full h-auto" width="384" height="790" autoplay muted loop playsinline preload="metadata"
+            poster="{{ "images/map-the-mesh/wardrive-timelapse-poster.webp" | relURL }}"
+            aria-label="Time-lapse of a real wardriving drive in the MeshMapper app near Batesville, Indiana: pings appear along the road as green, cyan and purple dots while the upload counter climbs">
+            <source src="{{ "images/map-the-mesh/wardrive-timelapse.mp4" | relURL }}" type="video/mp4" />
+          </video>
+        </div>
 
-          {{/* coverage squares, revealed in order along the road */}}
-          {{ $pts := slice
-            (slice 28 300 "#16a34a") (slice 52 296 "#16a34a") (slice 74 284 "#16a34a") (slice 90 266 "#06b6d4")
-            (slice 112 252 "#16a34a") (slice 136 244 "#16a34a") (slice 160 248 "#16a34a") (slice 184 258 "#f97316")
-            (slice 206 270 "#dc2626") (slice 228 276 "#dc2626") (slice 250 272 "#f97316") (slice 272 262 "#06b6d4")
-            (slice 294 248 "#16a34a") (slice 314 230 "#16a34a") (slice 334 212 "#16a34a") (slice 356 194 "#06b6d4")
-            (slice 378 180 "#16a34a") (slice 402 170 "#16a34a") (slice 426 164 "#16a34a") }}
-          {{ range $i, $p := $pts }}
-          <rect x="{{ index $p 0 }}" y="{{ sub (index $p 1) 26 }}" width="16" height="16" rx="2"
-            fill="{{ index $p 2 }}" class="wd-sq" style="animation-delay: {{ mul $i 0.45 }}s"/>
-          {{ end }}
-
-          {{/* the car */}}
-          <g class="wd-car">
-            <circle r="26" fill="url(#wd-glow)"/>
-            <circle r="7" fill="var(--color-amber)" stroke="var(--color-bg)" stroke-width="2"/>
-            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
-              <mpath href="#wd-road"/>
-            </animateMotion>
-          </g>
-
-          {{/* dead-zone flag */}}
-          <g font-family="var(--font-mono)" font-size="11">
-            <line x1="217" y1="236" x2="217" y2="206" stroke="#dc2626" stroke-width="1.5"/>
-            <rect x="217" y="196" width="78" height="18" fill="var(--color-bg)" stroke="#dc2626"/>
-            <text x="224" y="209" fill="#f87171">DEAD ZONE</text>
-          </g>
-        </svg>
+        <span class="absolute bottom-3 left-4 font-mono text-[0.66rem] text-faint tracking-[0.16em] z-10">REAL DRIVE · 5 MIN AT 16× · 910.525 MHz</span>
       </figure>
 
     </div>
@@ -125,6 +81,26 @@
         <p class="text-muted">{{ $w.text }}</p>
       </div>
       {{ end }}
+    </div>
+
+  </div>
+</section>
+
+{{/* ---------- FULL-BLEED MAP BAND ---------- */}}
+<section class="relative border-y border-border overflow-hidden">
+  <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" width="1600" height="713" loading="lazy"
+    alt="MeshMapper coverage across Ohio, Kentucky and Indiana: thousands of green, cyan and red squares along the roads people have driven, densest around Dayton, Cincinnati and Indianapolis"
+    class="block w-full h-[clamp(440px,52vw,680px)] object-cover object-[50%_55%]" />
+  <div class="absolute inset-0 bg-linear-to-t from-bg via-bg/75 sm:via-bg/40 to-transparent"></div>
+  <div class="absolute inset-0 bg-linear-to-r from-bg/80 via-transparent to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0">
+    <div class="wrap pb-[clamp(24px,4vw,48px)]">
+      <p class="font-mono text-xs text-signal tracking-[0.18em] mb-3">THE OKI MAP TODAY</p>
+      <p class="text-[clamp(1.8rem,4.2vw,3.4rem)] font-bold tracking-tight leading-[1.05] max-w-[20ch] mb-5">Every square is a drive someone already made.</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p class="text-muted max-w-[46ch]">The red roads are the gaps we can fix next. Yours could be the drive that finds the next repeater site.</p>
+        <a href="{{ $map }}" target="_blank" rel="noopener" class="btn btn-primary">OPEN THE LIVE MAP →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -177,6 +153,13 @@
     <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-border border border-border">
       {{ range $i, $s := $d.steps }}
       <li class="bg-bg-2 p-6 flex flex-col">
+        {{ with $s.img }}
+        <figure class="-mx-6 -mt-6 mb-6 bg-bg border-b border-border pt-6 px-6 overflow-hidden">
+          <img src="{{ printf "images/map-the-mesh/%s.webp" . | relURL }}" alt="{{ $s.alt }}" loading="lazy"
+            class="block mx-auto w-full max-w-[260px] h-[340px] object-cover {{ if eq $s.pos "bottom" }}object-bottom{{ else }}object-top{{ end }} rounded-t-[22px] border border-b-0 border-border-bright shadow-[0_-8px_40px_-16px_var(--color-signal)]" />
+          <figcaption class="sr-only">{{ $s.caption }}</figcaption>
+        </figure>
+        {{ end }}
         <div class="flex items-center justify-between mb-5">
           <span class="w-11 h-11 rounded-full border-2 border-signal font-mono text-signal flex items-center justify-center">{{ printf "%02d" (add $i 1) }}</span>
           <span class="font-mono text-[0.7rem] text-faint">⏱ {{ $s.time }}</span>
@@ -194,42 +177,188 @@
       </li>
       {{ end }}
     </ol>
+
+    {{ with $d.checklist }}
+    <div id="wd-kit" class="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-start border border-border bg-bg-2 p-6 sm:p-8">
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-3">BEFORE YOU ROLL</p>
+        <h3 class="text-2xl font-bold tracking-tight mb-3">Driveway checklist</h3>
+        <p class="text-muted mb-5">Tick these off before you pull out. Your ticks are saved in this browser, so it's ready for next time.</p>
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span class="text-muted"><span data-kit-count>0</span>/{{ len . }} ready</span>
+          <span class="flex-1 h-1.5 bg-surface overflow-hidden"><span data-kit-bar class="block h-full w-0 bg-signal transition-[width] duration-300"></span></span>
+          <button type="button" data-kit-reset class="text-faint hover:text-signal underline underline-offset-2 cursor-pointer">reset</button>
+        </div>
+        <p data-kit-done class="hidden mt-4 font-mono text-xs tracking-[0.16em] text-signal">✓ READY TO MAP. DRIVE SAFE.</p>
+      </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
+        {{ range $i, $item := . }}
+        <li class="bg-bg sm:[&:last-child:nth-child(odd)]:col-span-2">
+          <label class="flex items-start gap-3 p-4 cursor-pointer hover:bg-surface has-checked:bg-signal/10">
+            <input type="checkbox" data-kit-item="{{ $i }}" class="peer mt-0.5 w-5 h-5 shrink-0 accent-[var(--color-signal)] cursor-pointer" />
+            <span class="text-[0.95rem] text-text peer-checked:text-muted peer-checked:line-through decoration-faint">{{ $item }}</span>
+          </label>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    <script>
+    {
+      const box = document.getElementById('wd-kit');
+      const KEY = 'okimesh-wardrive-kit';
+      const boxes = [...box.querySelectorAll('[data-kit-item]')];
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+      boxes.forEach(b => { b.checked = saved.includes(b.dataset.kitItem); });
+      const render = () => {
+        const n = boxes.filter(b => b.checked).length;
+        box.querySelector('[data-kit-count]').textContent = n;
+        box.querySelector('[data-kit-bar]').style.width = (n / boxes.length * 100) + '%';
+        box.querySelector('[data-kit-done]').classList.toggle('hidden', n < boxes.length);
+      };
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.kitItem))); } catch (e) {} };
+      boxes.forEach(b => b.addEventListener('change', () => { save(); render(); }));
+      box.querySelector('[data-kit-reset]').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; }); save(); render(); });
+      render();
+    }
+    </script>
+    {{ end }}
   </div>
 </section>
 
 {{/* ---------- READ THE MAP + LIVE MAP ---------- */}}
 <section class="section bg-surface/40 border-y border-border" id="map">
   <div class="wrap">
-    <div class="seclabel"><span class="rule"></span>04 · READ THE MAP<span class="rule"></span><span class="tag">LIVE</span></div>
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-start">
+    <div class="seclabel"><span class="rule"></span>04 · READ THE MAP<span class="rule"></span><span class="tag">6 COLORS</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-10 items-center mb-12">
       <div>
         <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">What the squares mean.</h2>
         <p class="text-muted mb-6">Each square shows the best result anyone has gotten there. Green roads are solid coverage. Red is where we need you.</p>
-        <ul class="grid gap-2">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
           {{ range $d.squares }}
-          <li class="flex gap-3 items-start border border-border bg-bg-2 p-3">
-            <span class="mt-1 w-4 h-4 shrink-0 rounded-sm" style="background: {{ .color | safeCSS }}"></span>
-            <span>
-              <span class="font-mono text-[0.7rem] tracking-[0.14em] text-faint">{{ .code }}</span>
-              <span class="block font-semibold leading-tight">{{ .name }}</span>
-              <span class="block text-sm text-muted">{{ .text }}</span>
+          <li class="flex gap-3 items-start bg-bg-2 p-3">
+            <span class="mt-0.5 w-5 h-5 shrink-0 rounded-[3px] ring-1 ring-black/30" style="background: {{ .color | safeCSS }}"></span>
+            <span class="min-w-0">
+              <span class="block font-semibold leading-tight">{{ .name }} <span class="font-mono text-[0.62rem] tracking-[0.14em] text-faint font-normal">{{ .code }}</span></span>
+              <span class="block text-[0.82rem] text-muted leading-snug mt-0.5">{{ .text }}</span>
             </span>
           </li>
           {{ end }}
         </ul>
       </div>
-      <div class="border border-border lg:sticky lg:top-20">
-        <div class="flex items-center justify-between px-3 py-2 bg-bg-2 border-b border-border font-mono text-xs">
-          <span class="text-faint"><span class="text-signal">●</span> MESHMAPPER · OKI REGION</span>
-          <a href="{{ $map }}" target="_blank" rel="noopener" class="text-muted hover:text-signal transition-colors">OPEN FULL MAP →</a>
+      <figure class="border border-border bg-bg-2">
+        <img src="{{ "images/map-the-mesh/batesville-squares.webp" | relURL }}" width="1000" height="680" loading="lazy"
+          alt="Close-up of coverage squares around Batesville, Indiana: solid green in town and along I-74, with cyan, orange, purple and red squares on the rural roads"
+          class="block w-full h-auto" />
+        <figcaption class="px-4 py-3 border-t border-border text-sm text-muted">Up close around Batesville, IN: solid green in town and along I-74, mixed results on the back roads.</figcaption>
+      </figure>
+    </div>
+
+    <div class="border border-border">
+      <div class="flex items-center justify-between px-3 py-2 bg-bg-2 border-b border-border font-mono text-xs">
+        <span class="text-faint"><span class="text-signal">●</span> MESHMAPPER · OKI REGION · LIVE</span>
+        <a href="{{ $map }}" target="_blank" rel="noopener" class="text-muted hover:text-signal transition-colors">OPEN FULL MAP →</a>
+      </div>
+      <div class="w-full h-[70vh] min-h-[420px] max-h-[760px]">
+        <iframe src="{{ $map }}" title="OKI Mesh coverage map on MeshMapper" loading="lazy" class="w-full h-full border-0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- EXPLAINER: WHAT COLOR WILL MY SQUARE BE? ---------- */}}
+{{ with $d.explainer }}
+<section class="section" id="decoder">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>TRY IT<span class="rule"></span><span class="tag">ONE PING</span></div>
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 items-stretch">
+      <div class="border border-border bg-bg-2 p-6 sm:p-8 flex flex-col">
+        <h2 class="text-[clamp(1.6rem,3.2vw,2.3rem)] font-bold tracking-tight mb-2">What color will my square be?</h2>
+        <p class="text-muted mb-6">Follow one ping from your radio and see which square it paints.</p>
+        <ol data-dec-path class="flex flex-wrap gap-2 mb-5 font-mono text-[0.7rem] tracking-[0.08em] uppercase"></ol>
+        <p data-dec-q class="text-xl font-semibold mb-5 min-h-[3.5rem]" aria-live="polite"></p>
+        <div data-dec-a class="grid gap-3"></div>
+        <div class="mt-auto pt-6">
+          <button type="button" data-dec-reset class="hidden font-mono text-xs uppercase tracking-[0.12em] border border-border-bright px-4 py-2 text-signal hover:bg-surface cursor-pointer">↺ Start over</button>
         </div>
-        <div class="w-full h-[70vh] min-h-[420px]">
-          <iframe src="{{ $map }}" title="OKI Mesh coverage map on MeshMapper" loading="lazy" class="w-full h-full border-0" allowfullscreen></iframe>
+      </div>
+
+      <div class="border border-border bg-bg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div data-dec-grid class="grid grid-cols-3 gap-2 mb-6" aria-hidden="true">
+          {{ range $d.squares }}
+          <span data-code="{{ .code }}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-[4px] opacity-25 transition-all duration-300" style="background: {{ .color | safeCSS }}"></span>
+          {{ end }}
+        </div>
+        <div data-dec-result aria-live="polite">
+          <p class="font-mono text-xs tracking-[0.16em] text-faint">YOUR SQUARE</p>
+          <p class="text-muted mt-2">Answer the questions to find out.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
+<script>
+{
+  const root = document.getElementById('decoder');
+  const tree = {{ . | jsonify | safeJS }};
+  const squares = {{ $d.squares | jsonify | safeJS }};
+  const byCode = Object.fromEntries(squares.map(s => [s.code, s]));
+  const qEl = root.querySelector('[data-dec-q]');
+  const aEl = root.querySelector('[data-dec-a]');
+  const pathEl = root.querySelector('[data-dec-path]');
+  const resEl = root.querySelector('[data-dec-result]');
+  const reset = root.querySelector('[data-dec-reset]');
+  const cells = [...root.querySelectorAll('[data-dec-grid] [data-code]')];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let path = [];
+
+  const light = code => cells.forEach(c => {
+    const on = c.dataset.code === code;
+    c.style.opacity = code ? (on ? '1' : '.15') : '.25';
+    c.style.transform = on ? 'scale(1.18)' : '';
+    c.style.boxShadow = on ? '0 0 0 3px var(--color-bg), 0 0 0 5px ' + c.style.background + ', 0 0 40px -6px ' + c.style.background : '';
+  });
+
+  const drawPath = () => {
+    pathEl.innerHTML = path.map(p => '<li class="border border-border px-2 py-1 text-muted">' + esc(p) + '</li>').join('');
+    reset.classList.toggle('hidden', !path.length);
+  };
+
+  const show = id => {
+    const st = tree.steps[id];
+    qEl.textContent = st.q;
+    aEl.innerHTML = st.a.map((a, i) =>
+      '<button type="button" data-i="' + i + '" class="text-left border border-border-bright px-4 py-3 min-h-[44px] hover:border-signal hover:bg-surface transition-colors cursor-pointer">' + esc(a.label) + ' →</button>').join('');
+    aEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const a = st.a[+b.dataset.i];
+      path.push(a.label); drawPath();
+      a.go ? show(a.go) : finish(a.end);
+    }));
+    drawPath();
+  };
+
+  const finish = code => {
+    qEl.textContent = 'That ping paints…';
+    aEl.innerHTML = '';
+    const s = byCode[code];
+    if (!s) {
+      light(null);
+      resEl.innerHTML = '<p class="font-mono text-xs tracking-[0.16em] text-faint">NO SQUARE</p><p class="text-2xl font-bold mt-2">Nothing to paint</p><p class="text-muted mt-2 max-w-[32ch] mx-auto">Nothing sent and nothing heard. Make sure Hybrid Mode is on.</p>';
+      return;
+    }
+    light(code);
+    resEl.innerHTML = '<p class="font-mono text-xs tracking-[0.16em] text-faint"><span class="inline-block w-2.5 h-2.5 rounded-[2px] mr-2 align-[1px]" style="background:' + esc(s.color) + '"></span>' + esc(s.code) + '</p><p class="text-2xl font-bold mt-2">' + esc(s.name) + '</p><p class="text-muted mt-2 max-w-[32ch] mx-auto">' + esc(s.text) + '</p>';
+  };
+
+  reset.addEventListener('click', () => {
+    path = []; light(null);
+    resEl.innerHTML = '<p class="font-mono text-xs tracking-[0.16em] text-faint">YOUR SQUARE</p><p class="text-muted mt-2">Answer the questions to find out.</p>';
+    show(tree.start);
+  });
+  show(tree.start);
+}
+</script>
+{{ end }}
 
 {{/* ---------- MODES ---------- */}}
 <section class="section">
@@ -238,7 +367,16 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       {{ range $i, $m := $d.modes }}
       <div class="p-6 bg-bg-2 border {{ if eq $i 0 }}border-signal shadow-[0_0_0_1px_var(--color-signal),0_0_40px_-12px_var(--color-signal)]{{ else }}border-border{{ end }}">
-        <p class="font-mono text-[0.7rem] tracking-[0.16em] {{ if eq $i 0 }}text-signal{{ else }}text-faint{{ end }} mb-2">{{ $m.tag }}</p>
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-mono text-[0.7rem] tracking-[0.16em] {{ if eq $i 0 }}text-signal{{ else }}text-faint{{ end }}">{{ $m.tag }}</p>
+          <span class="w-12 h-12 rounded-lg flex items-center justify-center bg-[#1e2a4a] border border-[#3b4a7a] text-[#8b9cff]">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {{ if eq $m.icon "hybrid" }}<path d="M3 15h9M9 12l3 3-3 3M21 9h-9M15 6l-3 3 3 3"/>
+              {{ else if eq $m.icon "passive" }}<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9a2 2 0 0 1 4 0"/><path d="M3.5 7a9 9 0 0 1 2-3.2"/>
+              {{ else }}<path d="M7 4v10a4 4 0 0 0 8 0V9a2 2 0 0 1 4 0v11"/><circle cx="7" cy="4" r="1.5"/><circle cx="19" cy="20" r="1.5"/>{{ end }}
+            </svg>
+          </span>
+        </div>
         <h3 class="text-2xl font-bold mb-3">{{ $m.name }}</h3>
         <p class="text-muted mb-5">{{ $m.text }}</p>
         <p class="font-mono text-xs text-faint border-t border-border pt-3">BEST FOR · <span class="text-text">{{ $m.best }}</span></p>
@@ -267,6 +405,23 @@
         {{ end }}
       </div>
     </div>
+    {{ with $d.settings_shots }}
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 items-center">
+      <div>
+        <p class="font-mono text-xs text-signal tracking-[0.18em] mb-3">RECOMMENDED SETTINGS</p>
+        <p class="text-muted">In MeshMapper, open <b class="text-text">Settings → Wardriving</b> and match these. Leave <b class="text-text">Broadcast My Coordinates</b> off; when it's on, your real GPS position goes out over the air.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4 sm:gap-6">
+        {{ range . }}
+        <figure>
+          <img src="{{ printf "images/map-the-mesh/%s.webp" .img | relURL }}" alt="{{ .alt }}" loading="lazy"
+            class="block w-full h-auto rounded-[18px] border border-border-bright" />
+          <figcaption class="mt-2 font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint text-center">{{ .caption }}</figcaption>
+        </figure>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
   </div>
 </section>
 
@@ -274,7 +429,8 @@
 <section class="section">
   <div class="wrap">
     <div class="seclabel"><span class="rule"></span>07 · QUESTIONS<span class="rule"></span><span class="tag">{{ len $d.faq }} ANSWERS</span></div>
-    <div class="max-w-[820px] border border-border border-b-0">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,820px)_1fr] gap-10 items-start">
+    <div class="border border-border border-b-0">
       {{ range $d.faq }}
       <details class="wd-faq group border-b border-border bg-bg-2">
         <summary class="list-none cursor-pointer flex items-center justify-between gap-6 px-5 py-4 hover:bg-surface">
@@ -285,6 +441,13 @@
       </details>
       {{ end }}
     </div>
+    <figure class="hidden lg:block max-w-[300px] justify-self-center">
+      <img src="{{ "images/map-the-mesh/app-anonymous.webp" | relURL }}" loading="lazy"
+        alt="MeshMapper's Enable Anonymous Mode prompt: it renames your radio to Anonymous and hides you from the leaderboard, but your pings are still recorded against your public key"
+        class="block w-full h-auto rounded-[18px] border border-border-bright" />
+      <figcaption class="mt-2 font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint text-center">Anonymous hides your name, not your device</figcaption>
+    </figure>
+    </div>
     <p class="mt-5 text-sm text-muted">More in the <a class="text-signal underline underline-offset-2" href="https://docs.okimesh.org/books/oki-mesh-alliance/page/using-meshmappernet" target="_blank" rel="noopener">Using MeshMapper.net</a> guide and the <a class="text-signal underline underline-offset-2" href="/faq/">OKI Mesh FAQ</a>.</p>
   </div>
 </section>
@@ -292,18 +455,26 @@
 {{/* ---------- CTA ---------- */}}
 <section class="py-[clamp(56px,9vw,98px)]" id="join">
   <div class="wrap">
-    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-linear-to-br from-surface to-bg overflow-hidden">
+    <div class="border border-signal/30 p-[clamp(30px,5vw,56px)] relative bg-bg overflow-hidden">
+      <img src="{{ "images/map-the-mesh/oki-region-map.webp" | relURL }}" alt="" aria-hidden="true" loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover object-[55%_55%] opacity-35 pointer-events-none" />
+      <div class="absolute inset-0 bg-linear-to-r from-bg via-bg/85 to-bg/30 pointer-events-none"></div>
       <span class="absolute top-3 right-4 font-mono text-[0.7rem] text-signal tracking-widest">● TX</span>
-      <div class="absolute -right-6 -bottom-6 grid grid-cols-6 gap-1 opacity-30 pointer-events-none" aria-hidden="true">
-        {{ range seq 36 }}<span class="w-5 h-5 rounded-sm" style="background: {{ index (slice "#16a34a" "#16a34a" "#06b6d4" "#16a34a" "#f97316" "#16a34a") (mod . 6) | safeCSS }}"></span>{{ end }}
-      </div>
       <h2 class="text-[clamp(1.8rem,4vw,2.9rem)] font-bold tracking-tight mb-4 max-w-[18ch] relative">{{ $d.cta.title }}</h2>
       <p class="text-muted max-w-[52ch] mb-7 relative">{{ $d.cta.body }}</p>
       <div class="flex flex-wrap border border-border w-fit relative">
         <a href="{{ $d.cta.primary_url }}" class="font-mono text-sm px-6 py-3 bg-signal text-on-signal font-semibold hover:bg-text transition-colors">{{ $d.cta.primary }}</a>
         <a href="{{ $d.cta.secondary_url }}" target="_blank" rel="noopener" class="font-mono text-sm px-6 py-3 text-text hover:bg-surface hover:text-signal border-l border-border transition-colors">{{ $d.cta.secondary }}</a>
       </div>
+      <p class="relative mt-6 font-mono text-xs text-muted">Giving a talk or running a meetup? <a href="{{ "map-the-mesh/flyer/" | relURL }}" class="text-signal underline underline-offset-2">Print the Map the Mesh flyer →</a></p>
     </div>
   </div>
 </section>
+<script>
+{
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.wd-video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+}
+</script>
 {{ end }}

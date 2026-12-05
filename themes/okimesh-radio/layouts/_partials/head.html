@@ -20,8 +20,11 @@
   content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{{ .Permalink }}" />
-{{ with site.Params.ogImage }}
-<meta property="og:image" content="{{ . | absURL }}" />{{ end }}
+{{ $og := site.Params.ogImage }}{{ with .Params.ogImage }}{{ $og = . }}{{ end }}
+{{ with $og }}
+<meta property="og:image" content="{{ . | absURL }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ . | absURL }}" />{{ end }}
 
 <!-- fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />

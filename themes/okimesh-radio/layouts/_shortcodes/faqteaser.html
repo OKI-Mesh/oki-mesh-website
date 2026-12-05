@@ -1,0 +1,18 @@
+{{/* The FAQ's "Most asked" questions as cards linking into /faq/. */}}
+<section class="section" {{ with .Get "id" }}id="{{ . }}"{{ end }}>
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>{{ .Get "label" | default "QUESTIONS" }}<span class="rule"></span><span class="tag">MOST ASKED</span></div>
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight">{{ .Get "title" | default "Good questions." }}</h2>
+      <a href="{{ "faq/" | relURL }}" class="font-mono text-xs uppercase tracking-[0.12em] text-signal hover:text-text">All answers →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+      {{ range site.Data.faq.categories }}{{ range .items }}{{ if .top }}
+      <a href="{{ printf "faq/#%s" .id | relURL }}" class="group bg-bg-2 p-5 flex flex-col justify-between gap-4 hover:bg-surface transition-colors">
+        <span class="font-semibold leading-snug">{{ .q }}</span>
+        <span class="font-mono text-xs text-faint group-hover:text-signal">Answer →</span>
+      </a>
+      {{ end }}{{ end }}{{ end }}
+    </div>
+  </div>
+</section>

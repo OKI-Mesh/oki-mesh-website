@@ -1,0 +1,94 @@
+# Content for /networkview/. Layout: themes/okimesh-radio/layouts/networkview.html
+# Facts follow the OKI Mesh wiki FAQ for CoreScope (docs.okimesh.org).
+
+hero:
+  eyebrow: "NETWORK VIEW // LIVE"
+  headline_pre: "Watch the mesh"
+  headline_accent: "talk."
+  lede: "Every node, repeater and message on OKI Mesh, as it happens. Powered by CoreScope and fed by observers across the region."
+
+base: "https://map.okimesh.org"
+
+views:
+  - { label: "Live", hash: "#/live", text: "Packets streaming in as they're heard" }
+  - { label: "Map", hash: "#/map", text: "Every node on a map of the region" }
+  - { label: "Packets", hash: "#/packets", text: "Search and filter all recent traffic" }
+  - { label: "Nodes", hash: "#/nodes", text: "Look up any node and its history" }
+  - { label: "Channels", hash: "#/channels", text: "Traffic on the named channels" }
+  - { label: "Analytics", hash: "#/analytics", text: "Network health and trends" }
+
+roles:
+  - name: "Companion"
+    text: "A personal radio paired with someone's phone. This is what most members carry."
+  - name: "Repeater"
+    text: "A fixed radio, usually up high, that relays messages onward. The backbone of the mesh."
+  - name: "Room server"
+    text: "A node that holds a shared message board people can log in to and catch up on."
+  - name: "Sensor"
+    text: "A node that reports readings like weather or telemetry instead of chat."
+
+status:
+  - term: "Observer"
+    text: "A listening station that reports what it hears to CoreScope. Observers are why this page can show anything at all."
+  - term: "Silent"
+    text: "Not heard by any observer for 24 hours (companions) or 72 hours (repeaters)."
+  - term: "Faded on the map"
+    text: "A stale node that hasn't been heard recently."
+  - term: "Last seen"
+    text: "Updates only when the node sends an advert."
+  - term: "Last heard"
+    text: "Updates on any traffic from the node. CoreScope uses whichever is newer."
+
+packets:
+  - { name: "Advert", text: "A node announcing itself to the mesh" }
+  - { name: "Channel Msg", text: "A group message on a named channel" }
+  - { name: "Direct Msg", text: "A private message between two nodes" }
+  - { name: "ACK", text: "Confirms a packet was received" }
+  - { name: "Request", text: "A query sent to the mesh" }
+  - { name: "Response", text: "A reply to a request" }
+  - { name: "Trace", text: "A packet that traces a route" }
+  - { name: "Path", text: "Path discovery or announcement" }
+  - { name: "Control", text: "Network control traffic, like discovery replies (DISCOVER_RESP)" }
+  - { name: "Anon Req", text: "An encrypted request from a node that isn't a saved contact" }
+  - { name: "Multipart", text: "A larger packet sent in several pieces" }
+
+tips:
+  - title: "Find your own node"
+    text: "Open Nodes and search for your radio's name, or type from:YourName in the Packets filter bar."
+    hash: "#/nodes"
+  - title: "Watch your message arrive"
+    text: "Keep Live open, then send a hello on Public. If an observer hears it, it shows up as a Channel Msg within seconds."
+    hash: "#/live"
+  - title: "Check if you're on the map"
+    text: "Tap Advert in the MeshCore app. Once an observer hears it, your node shows up on the Map."
+    hash: "#/map"
+  - title: "Check a repeater's health"
+    text: "Open any repeater, then Analytics: availability, a signal grade from A to F, and how many observers heard it."
+    hash: "#/nodes"
+
+# Real phone screenshots of map.okimesh.org (CoreScope), shown as a tour.
+tour:
+  - img: "cs-live"
+    title: "Live"
+    text: "Packets light up across the map as they're heard, with live counts on top."
+    alt: "CoreScope Live view on a phone: hundreds of node dots around Dayton and Cincinnati with blue rings showing packets being heard, and counters for packets, nodes, active nodes and packets per minute"
+  - img: "cs-packets"
+    title: "Packets"
+    text: "Every packet, newest first, labeled by type. Filter it down to one node."
+    alt: "CoreScope Packets view: a list of recent packets labeled Trace, Control, Path, Response, Channel Msg, Request, Anon Req, ACK and Multipart"
+  - img: "cs-nodes"
+    title: "Nodes"
+    text: "Search any node by name and see when it was last heard."
+    alt: "CoreScope Nodes view: counts of repeaters, rooms, companions and sensors, and a list of repeaters with when each was last heard"
+  - img: "cs-node"
+    title: "One node"
+    text: "Status, role, location and a link you can share in Discord."
+    alt: "CoreScope node page for the NR8O Ohio River repeater: Repeater, 2-byte, Active, its location on a map near Cincinnati and Newport, and when it was last heard and last relayed"
+  - img: "cs-analytics"
+    title: "Analytics"
+    text: "How reliable a node is and how many observers hear it."
+    alt: "CoreScope analytics for a repeater over 7 days: availability, signal grade B, packets per day, 46 observers and relay percentage"
+
+learn:
+  - { label: "CoreScope FAQ", url: "https://docs.okimesh.org/books/oki-mesh-alliance/page/faq" }
+  - { label: "OKI Mesh wiki", url: "https://docs.okimesh.org/" }
