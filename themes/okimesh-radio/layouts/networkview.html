@@ -58,14 +58,40 @@
   </div>
 </section>
 
+{{/* ---------- TOUR ---------- */}}
+{{ with $d.tour }}
+<section class="section pt-0">
+  <div class="wrap">
+    <div class="seclabel"><span class="rule"></span>A QUICK TOUR<span class="rule"></span><span class="tag">ON YOUR PHONE</span></div>
+    <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-2">It works great on a phone too.</h2>
+    <p class="text-muted mb-8 max-w-[60ch]">Open <a href="{{ $d.base }}/" target="_blank" rel="noopener" class="text-signal underline underline-offset-2">map.okimesh.org</a> in your phone's browser. No app needed.</p>
+    <ol class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-[clamp(20px,4vw,56px)] px-[clamp(20px,4vw,56px)] lg:grid lg:grid-cols-5 lg:overflow-visible lg:mx-0 lg:px-0">
+      {{ range . }}
+      <li class="snap-start shrink-0 w-[62vw] max-w-[240px] lg:w-auto lg:max-w-none">
+        <figure>
+          <div class="rounded-[22px] border-[5px] border-[#0b1220] bg-[#0b1220] overflow-hidden shadow-[0_20px_40px_-20px_rgba(0,0,0,.9),0_0_0_1px_var(--color-border-bright)]">
+            <img src="{{ printf "images/networkview/%s.webp" .img | relURL }}" width="540" height="965" loading="lazy" alt="{{ .alt }}" class="block w-full h-auto" />
+          </div>
+          <figcaption class="mt-3">
+            <span class="block font-mono text-xs tracking-[0.14em] text-signal">{{ .title | upper }}</span>
+            <span class="block text-sm text-muted mt-1">{{ .text }}</span>
+          </figcaption>
+        </figure>
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+{{ end }}
+
 {{/* ---------- WHAT YOU'RE SEEING ---------- */}}
 <section class="section bg-surface/40 border-y border-border" id="guide">
   <div class="wrap">
-    <div class="seclabel"><span class="rule"></span>02 · WHAT YOU'RE SEEING<span class="rule"></span><span class="tag">4 KINDS OF NODE</span></div>
+    <div class="seclabel"><span class="rule"></span>02 · WHAT YOU'RE SEEING<span class="rule"></span><span class="tag">WHO'S WHO</span></div>
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10">
       <div>
         <h2 class="text-[clamp(1.8rem,3.6vw,2.7rem)] font-bold tracking-tight mb-4">Who's on the air.</h2>
-        <p class="text-muted mb-6">Every dot is a radio. Here's what each kind does, and what the status words mean.</p>
+        <p class="text-muted mb-6">Every dot is a radio. Here's what each kind does, who's listening, and what the status words mean.</p>
         <dl class="border border-border divide-y divide-border">
           {{ range $d.status }}
           <div class="bg-bg-2 px-4 py-3">
@@ -83,7 +109,7 @@
               {{ if eq $i 0 }}<rect x="7" y="9" width="10" height="12" rx="2"/><path d="M14 9V3M10 15h4"/>
               {{ else if eq $i 1 }}<path d="M12 7v-3M8 21l4-14 4 14M9.5 15h5M6 6a8 8 0 0 1 12 0"/>
               {{ else if eq $i 2 }}<rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21h8M8 9h8M8 13h5"/>
-              {{ else }}<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>{{ end }}
+              {{ else }}<path d="M12 3v10M9 13a3 3 0 1 0 6 0"/><path d="M5 20h14M8 7h2M8 10h2"/>{{ end }}
             </svg>
           </span>
           <h3 class="text-xl font-semibold mb-2">{{ $r.name }}</h3>
