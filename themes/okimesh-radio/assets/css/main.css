@@ -165,6 +165,60 @@
     .reg-row .act { display: block; }
   }
 
+  /* Live stats strip (_partials/stats.html + assets/js/stats.js).
+     State classes are set from JS, so they live here, not as utilities. */
+  .ls-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    display: inline-block;
+    background: var(--color-faint);
+  }
+  .ls-dot[data-state="live"] {
+    background: var(--color-signal);
+    animation: ls-pulse 2s ease-in-out infinite;
+  }
+  .ls-dot[data-state="stale"] { background: var(--color-amber); }
+  .ls-dot[data-state="down"]  { background: var(--color-amber); }
+
+  .ls-delta {
+    margin-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    display: inline-block;
+    color: var(--color-signal);
+    opacity: 0;
+  }
+  .ls-delta.is-on { animation: ls-rise 2.4s ease-out forwards; }
+
+  .ls-spark { opacity: 0; transition: opacity 400ms; overflow: visible; }
+  .ls-spark.is-on { opacity: 1; }
+  .ls-spark polyline {
+    fill: none;
+    stroke: var(--color-signal);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  @keyframes ls-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+  @keyframes ls-rise {
+    0%   { opacity: 0; transform: translateY(4px); }
+    15%  { opacity: 1; transform: translateY(0); }
+    75%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ls-dot[data-state="live"] { animation: none; }
+    .ls-delta.is-on { animation: none; opacity: 1; }
+  }
+
   .prose { @apply max-w-[72ch] text-muted leading-relaxed; }
   .prose h2 { @apply text-text text-2xl font-bold mt-10 mb-3; }
   .prose h3 { @apply text-text text-xl font-semibold mt-8 mb-2; }
