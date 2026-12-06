@@ -76,3 +76,15 @@ Words and lists go in `data/<page>.yaml` (see `wardrive.yaml`, `quickstart.yaml`
   nothing cut off.
 - Check every link and button goes somewhere real.
 - Someone who didn't write it reads it once for accuracy.
+
+## 8. SEO (every page)
+
+- **Title**: set `seoTitle:` in front matter, under ~62 characters, naming MeshCore and
+  Ohio / Kentucky / Indiana (or OH, KY & IN), ending in `· OKI Mesh`.
+- **Description**: `description:` 140–160 characters, plain words, says what the page is
+  and that it's MeshCore across Ohio, Kentucky and Indiana.
+- **One `<h1>` per page.** Section headings are `<h2>`.
+- **Share image**: falls back to `images/og/og-okimesh.jpg`; landing pages set their own
+  `ogImage:` (+ `ogImageAlt:`).
+- **Structured data** is automatic (`_partials/schema.html`). Put `schema: "faq"` on a
+  page built from `data/faq.yaml`; put `noindex: true` on pages that shouldn't be in search.

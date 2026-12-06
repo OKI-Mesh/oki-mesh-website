@@ -2,4 +2,7 @@ public
 resources
 node_modules
 .DS_Store
+**/.DS_Store
+*.old
 .hugo_build.lock
+.cache

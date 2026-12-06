@@ -1,6 +1,6 @@
 ---
-title: "OKIMesh"
-description: "Off-grid LoRa mesh network for the OKI tri-state. Powered by MeshCore."
+title: "OKI Mesh"
+description: "OKI Mesh is the volunteer-run MeshCore LoRa mesh for Ohio, Kentucky and Indiana around Greater Cincinnati: off-grid texting with no cell service or internet."
 ---
 
 {{< block id="mission" label="00 · MISSION" tag="DIRECTIVE" variant="directive" >}}
@@ -74,6 +74,8 @@ Those red squares tell us exactly where the next repeater should go. No guessing
   title="Put a node on the air."
   primary="JOIN THE CHAT →"
   primary_url="https://discord.okimesh.org"
+  secondary="GET STARTED"
+  secondary_url="/getting-started/"
 >}}
 The fastest way in is the chat — ask questions, watch the live node map, and get help
 flashing your first radio. No experience needed.

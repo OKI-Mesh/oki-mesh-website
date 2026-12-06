@@ -1,7 +1,8 @@
 ---
 title: "Get on the mesh"
+seoTitle: "MeshCore Quick Start for Ohio, Kentucky & Indiana · OKI Mesh"
 eyebrow: "Quick start"
-description: "From unboxing to your first message on OKI Mesh in about 25 minutes. A step-by-step checklist."
+description: "Set up a MeshCore radio and send your first message on OKI Mesh, the Ohio, Kentucky and Indiana mesh, in about 25 minutes with a step-by-step checklist."
 hero:
   img: "images/getting-started/companion-radio.webp"
   alt: "A pocket-sized MeshCore companion radio in a green case, held in one hand, its small screen glowing and its antenna attached"
