@@ -1,27 +1,55 @@
-<div class="hidden md:block border-y border-border py-2.5 overflow-x-auto">
-  <div class="wrap flex items-center font-mono text-xs whitespace-nowrap gap-0" id="stat-line">
-    <span class="text-faint">NODES</span>
-    <span class="text-text font-medium ml-2" id="sl-nodes">—</span>
-    <span class="text-faint mx-4">·</span>
-    <span class="text-faint">REPEATERS</span>
-    <span class="text-text font-medium ml-2" id="sl-repeaters">—</span>
-    <span class="text-faint mx-4">·</span>
-    <span class="text-faint">ROOMS</span>
-    <span class="text-text font-medium ml-2" id="sl-rooms">—</span>
-    <span class="text-faint mx-4">·</span>
-    <span class="text-faint">COMPANIONS</span>
-    <span class="text-text font-medium ml-2" id="sl-companions">—</span>
-    <span class="text-faint mx-4">·</span>
-    <span class="text-faint">PKT / 1H</span>
-    <span class="text-text font-medium ml-2" id="sl-pkt-1h">—</span>
-    <span class="text-faint mx-4">·</span>
-    <span class="text-faint">PKT / 24H</span>
-    <span class="text-text font-medium ml-2" id="sl-pkt-24h">—</span>
-    <span class="text-faint mx-4">·</span>
-    <span class="text-faint">OBSERVATIONS</span>
-    <span class="text-text font-medium ml-2" id="sl-obs">—</span>
-    <span class="mx-4 text-faint text-[10px]">——</span>
-    <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse inline-block"></span>
-    <span class="text-faint ml-1.5 text-[10px]">LIVE</span>
+{{/* Live network stats strip. Values are filled by assets/js/stats.js from CoreScope's /api/stats. */}}
+<section id="live-stats" class="border-y border-border bg-surface/40" data-api="{{ site.Params.api_server }}/api/stats" aria-labelledby="live-stats-title">
+  <div class="wrap py-6 md:py-8">
+
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-4 font-mono text-[0.7rem] tracking-[0.16em]">
+      <h2 id="live-stats-title" class="text-signal font-normal">LIVE NETWORK <span class="text-faint">// CORESCOPE</span></h2>
+      <div class="flex items-center gap-4 text-faint">
+        <span class="flex items-center gap-2" aria-live="polite">
+          <span class="ls-dot" data-state="wait" aria-hidden="true"></span>
+          <span id="ls-status">CONNECTING…</span>
+        </span>
+        <a href="{{ site.Params.api_server }}/#/live" class="text-muted hover:text-signal underline-offset-4 hover:underline">OPEN MAP →</a>
+      </div>
+    </div>
+
+    <dl class="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border">
+      <div class="bg-bg p-4 md:p-5 relative">
+        <dt class="font-mono text-[0.66rem] tracking-[0.16em] text-faint">NODES</dt>
+        <dd class="mt-2 text-[clamp(1.6rem,3.4vw,2.5rem)] font-bold tracking-tight tabular-nums leading-none"><span data-stat="nodes">—</span><span class="ls-delta" data-delta="nodes" aria-hidden="true"></span></dd>
+        <dd class="mt-2 font-mono text-[0.7rem] text-muted">on the map right now</dd>
+      </div>
+      <div class="bg-bg p-4 md:p-5 relative">
+        <dt class="font-mono text-[0.66rem] tracking-[0.16em] text-faint">PACKETS / MIN</dt>
+        <dd class="mt-2 text-[clamp(1.6rem,3.4vw,2.5rem)] font-bold tracking-tight tabular-nums leading-none text-signal"><span data-stat="ppm">—</span></dd>
+        <dd class="mt-2 font-mono text-[0.7rem] text-muted flex items-center gap-2">
+          <span>avg over last hour</span>
+          <svg class="ls-spark" data-spark="ppm" viewBox="0 0 60 16" width="60" height="16" aria-hidden="true"><polyline points="" /></svg>
+        </dd>
+      </div>
+      <div class="bg-bg p-4 md:p-5 relative">
+        <dt class="font-mono text-[0.66rem] tracking-[0.16em] text-faint">PACKETS / 24H</dt>
+        <dd class="mt-2 text-[clamp(1.6rem,3.4vw,2.5rem)] font-bold tracking-tight tabular-nums leading-none"><span data-stat="pkt24h">—</span></dd>
+        <dd class="mt-2 font-mono text-[0.7rem] text-muted"><span data-stat="pkt1h">—</span> in the last hour</dd>
+      </div>
+      <div class="bg-bg p-4 md:p-5 relative">
+        <dt class="font-mono text-[0.66rem] tracking-[0.16em] text-faint">OBSERVERS</dt>
+        <dd class="mt-2 text-[clamp(1.6rem,3.4vw,2.5rem)] font-bold tracking-tight tabular-nums leading-none"><span data-stat="observers">—</span></dd>
+        <dd class="mt-2 font-mono text-[0.7rem] text-muted">radios feeding the map</dd>
+      </div>
+    </dl>
+
+    <dl class="mt-3 grid grid-cols-2 md:flex md:flex-wrap md:items-center gap-x-6 gap-y-2 font-mono text-xs">
+      <div class="flex gap-2"><dt class="text-faint">REPEATERS</dt><dd class="text-text tabular-nums" data-stat="repeaters">—</dd></div>
+      <div class="flex gap-2"><dt class="text-faint">ROOMS</dt><dd class="text-text tabular-nums" data-stat="rooms">—</dd></div>
+      <div class="flex gap-2"><dt class="text-faint">COMPANIONS</dt><dd class="text-text tabular-nums" data-stat="companions">—</dd></div>
+      <div class="flex gap-2"><dt class="text-faint">OBSERVATIONS</dt><dd class="text-text tabular-nums" data-stat="obs">—</dd></div>
+      <div class="flex gap-2 md:ml-auto"><dt class="text-faint">CORESCOPE</dt><dd class="text-muted" data-stat="version">—</dd></div>
+    </dl>
+
   </div>
-</div>
+</section>
+
+{{ $js := resources.Get "js/stats.js" }}
+{{ if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+<script src="{{ $js.RelPermalink }}" defer></script>
