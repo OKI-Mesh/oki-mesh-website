@@ -1,5 +1,5 @@
 {
-  "_comment": "Baked fallback snapshot for offline/dev builds. Live data comes from CoreScope at build/runtime. Refresh by overwriting this file from the neighbor-graph endpoint.",
+  "_comment": "Baked fallback snapshot for offline/dev builds. Live data comes from CoreScope at build/runtime. Refresh by overwriting this file (static/network.json) from the neighbor-graph endpoint.",
   "nodes": [
     {"pubkey":"42e91a409f8ab07d4834b6295c88258ac76709ecc9819fc0e23be38a86263ef2","name":"WarrenCoAuxcom01","role":"repeater","neighbor_count":50},
     {"pubkey":"3f2176cca30e518fca1c6c96f1f9dc3a6499e42e5f5ff26ed08d9089f82223ab","name":"Nodezilla","role":"repeater","neighbor_count":25},
