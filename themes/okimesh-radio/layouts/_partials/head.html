@@ -61,6 +61,7 @@
   rel="stylesheet" />
 
 <!-- styles: Tailwind v4 via Hugo's css.TailwindCSS -->
+<!-- styles: Tailwind CSS v4 via css.TailwindCSS (run npm install first) -->
 {{ with resources.Get "css/main.css" | css.TailwindCSS }}
 {{ $css := . }}
 {{ if hugo.IsProduction }}

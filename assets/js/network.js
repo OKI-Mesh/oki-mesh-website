@@ -6,8 +6,11 @@
   const FALLBACK  = mount.dataset.fallback;
   const MODE      = mount.dataset.mode || "full";
   const API       = BASE + "/api/analytics/neighbor-graph";
-  const STATS_API = BASE + "/api/stats";
   const HERO_LIMIT = 42;
+
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
 
   function cssVar(n) {
     return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -22,12 +25,6 @@
       } catch (e) { /* try next */ }
     }
     return null;
-  }
-
-  async function loadStats() {
-    const r = await fetch(STATS_API, { mode: "cors" });
-    if (!r.ok) throw new Error("stats fetch failed");
-    return await r.json();
   }
 
   function clean(data) {
@@ -97,7 +94,7 @@
           tip.style("opacity", 1)
              .style("left", (ev.offsetX + 14) + "px")
              .style("top",  (ev.offsetY + 10) + "px")
-             .html(`<b>${d.name || "(unnamed)"}</b><span>${d.role || "node"} · ${d.neighbor_count || 0} links</span>`);
+             .html(`<b>${esc(d.name || "(unnamed)")}</b><span>${esc(d.role || "node")} · ${esc(d.neighbor_count || 0)} links</span>`);
         })
         .on("mouseleave", () => tip.style("opacity", 0));
     }
@@ -152,25 +149,6 @@
 
     setEl("net-stat", `${graph.nodes.length} nodes · ${graph.edges.length} links`);
   }
-
-  // ── Stats (polling) ──────────────────────────────────────────────────────────
-  function refreshStats() {
-    loadStats()
-      .then(d => {
-        setEl("sl-nodes",      d.totalNodes.toLocaleString());
-        setEl("sl-repeaters",  d.counts.repeaters.toLocaleString());
-        setEl("sl-rooms",      d.counts.rooms.toLocaleString());
-        setEl("sl-companions", d.counts.companions.toLocaleString());
-        setEl("sl-pkt-1h",     d.packetsLastHour.toLocaleString());
-        setEl("sl-pkt-24h",    d.packetsLast24h.toLocaleString());
-        setEl("sl-obs",        d.totalObservations.toLocaleString());
-        setEl("sl-version",    d.version);
-      })
-      .catch(() => { /* silent — keep interval alive */ });
-  }
-
-  refreshStats();
-  setInterval(refreshStats, 30_000);
 
   // ── Graph (one-time load) ────────────────────────────────────────────────────
   load().then(data => {
