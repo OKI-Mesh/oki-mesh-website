@@ -6,7 +6,6 @@
   const FALLBACK  = mount.dataset.fallback;
   const MODE      = mount.dataset.mode || "full";
   const API       = BASE + "/api/analytics/neighbor-graph";
-  const STATS_API = BASE + "/api/stats";
   const HERO_LIMIT = 42;
 
   function cssVar(n) {
@@ -22,12 +21,6 @@
       } catch (e) { /* try next */ }
     }
     return null;
-  }
-
-  async function loadStats() {
-    const r = await fetch(STATS_API, { mode: "cors" });
-    if (!r.ok) throw new Error("stats fetch failed");
-    return await r.json();
   }
 
   function clean(data) {
@@ -152,25 +145,6 @@
 
     setEl("net-stat", `${graph.nodes.length} nodes · ${graph.edges.length} links`);
   }
-
-  // ── Stats (polling) ──────────────────────────────────────────────────────────
-  function refreshStats() {
-    loadStats()
-      .then(d => {
-        setEl("sl-nodes",      d.totalNodes.toLocaleString());
-        setEl("sl-repeaters",  d.counts.repeaters.toLocaleString());
-        setEl("sl-rooms",      d.counts.rooms.toLocaleString());
-        setEl("sl-companions", d.counts.companions.toLocaleString());
-        setEl("sl-pkt-1h",     d.packetsLastHour.toLocaleString());
-        setEl("sl-pkt-24h",    d.packetsLast24h.toLocaleString());
-        setEl("sl-obs",        d.totalObservations.toLocaleString());
-        setEl("sl-version",    d.version);
-      })
-      .catch(() => { /* silent — keep interval alive */ });
-  }
-
-  refreshStats();
-  setInterval(refreshStats, 30_000);
 
   // ── Graph (one-time load) ────────────────────────────────────────────────────
   load().then(data => {
