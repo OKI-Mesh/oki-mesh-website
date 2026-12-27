@@ -18,7 +18,7 @@
     {{ with $hero }}
     <figure class="relative max-w-[440px] w-full mx-auto">
       <div class="absolute -inset-6 bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-signal)_18%,transparent),transparent_65%)] pointer-events-none" aria-hidden="true"></div>
-      <img src="{{ .img | relURL }}" alt="{{ .alt }}" class="relative block w-full h-auto border border-border" />
+      <img src="{{ .img | relURL }}" alt="{{ .alt }}"{{ $f := path.Join "static" .img }}{{ if fileExists $f }}{{ with images.Config $f }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }} fetchpriority="high" class="relative block w-full h-auto border border-border" />
       {{ with .caption }}<figcaption class="relative mt-2 font-mono text-[0.68rem] tracking-[0.12em] uppercase text-faint text-center">{{ . }}</figcaption>{{ end }}
     </figure>
     {{ end }}

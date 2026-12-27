@@ -8,12 +8,7 @@
   <div class="wrap">
 
     {{ if $label }}
-    <div class="flex items-center gap-4 font-mono text-xs tracking-[0.18em] uppercase text-signal mb-7">
-      <span class="flex-1 h-px bg-border"></span>
-      {{ $label }}
-      <span class="flex-1 h-px bg-border"></span>
-      {{ with $tag }}<span class="text-faint text-[0.7rem]">{{ . }}</span>{{ end }}
-    </div>
+    <div class="seclabel"><span class="rule"></span>{{ $label }}<span class="rule"></span>{{ with $tag }}<span class="tag">{{ . }}</span>{{ end }}</div>
     {{ end }}
 
     <div class="prose max-w-[72ch] text-muted

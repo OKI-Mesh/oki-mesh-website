@@ -1,0 +1,90 @@
+{{- /*
+  Structured data (JSON-LD) for search engines.
+  Every page: Organization + WebSite + WebPage. Inner pages add a BreadcrumbList.
+  Pages with `schema: faq` in front matter add an FAQPage built from data/faq.yaml.
+  Organization details live in hugo.yaml under params.seo.
+*/ -}}
+{{- $p := .page -}}
+{{- $seo := site.Params.seo -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+
+{{- $areas := slice -}}
+{{- range $seo.areaServed -}}
+{{- $areas = $areas | append (dict "@type" "State" "name" .name "containedInPlace" (dict "@type" "Country" "name" "United States")) -}}
+{{- end -}}
+
+{{- $sameAs := slice -}}
+{{- range site.Params.social }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
+{{- range $seo.sameAs }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+
+{{- /* Scratch maps keep key case exactly (merge would not). */ -}}
+{{- $s := newScratch -}}
+{{- $s.SetInMap "org" "@type" "Organization" -}}
+{{- $s.SetInMap "org" "@id" $orgID -}}
+{{- $s.SetInMap "org" "name" site.Title -}}
+{{- with $seo.alternateNames }}{{ $s.SetInMap "org" "alternateName" . }}{{ end -}}
+{{- $s.SetInMap "org" "url" $home -}}
+{{- $s.SetInMap "org" "description" site.Params.description -}}
+{{- with $areas }}{{ $s.SetInMap "org" "areaServed" . }}{{ end -}}
+{{- with $seo.knowsAbout }}{{ $s.SetInMap "org" "knowsAbout" . }}{{ end -}}
+{{- with $sameAs }}{{ $s.SetInMap "org" "sameAs" . }}{{ end -}}
+{{- with resources.Get "images/logo-mark.svg" -}}
+{{- $s.SetInMap "org" "logo" (dict "@type" "ImageObject" "url" .Permalink) -}}
+{{- end -}}
+{{- $org := $s.Get "org" -}}
+
+{{- $site := dict
+  "@type" "WebSite"
+  "@id" $siteID
+  "name" site.Title
+  "alternateName" $seo.alternateNames
+  "url" $home
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" $orgID)
+-}}
+
+{{- $s.SetInMap "page" "@type" "WebPage" -}}
+{{- $s.SetInMap "page" "@id" (printf "%s#webpage" $p.Permalink) -}}
+{{- $s.SetInMap "page" "url" $p.Permalink -}}
+{{- $s.SetInMap "page" "name" .title -}}
+{{- $s.SetInMap "page" "description" .desc -}}
+{{- $s.SetInMap "page" "inLanguage" "en-US" -}}
+{{- $s.SetInMap "page" "isPartOf" (dict "@id" $siteID) -}}
+{{- $s.SetInMap "page" "about" (dict "@id" $orgID) -}}
+{{- with $p.Params.ogImage | default site.Params.ogImage -}}
+{{- $s.SetInMap "page" "primaryImageOfPage" (dict "@type" "ImageObject" "url" (. | absURL)) -}}
+{{- end -}}
+
+{{- $graph := slice $org $site -}}
+
+{{- if not $p.IsHome -}}
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home) -}}
+{{- $i := 1 -}}
+{{- range $p.Ancestors.Reverse -}}
+{{- if not .IsHome -}}
+{{- $i = add $i 1 -}}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $i "name" .Title "item" .Permalink) -}}
+{{- end -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add $i 1) "name" $p.Title "item" $p.Permalink) -}}
+{{- $bcID := printf "%s#breadcrumb" $p.Permalink -}}
+{{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $bcID "itemListElement" $crumbs) -}}
+{{- $s.SetInMap "page" "breadcrumb" (dict "@id" $bcID) -}}
+{{- end -}}
+
+{{- if eq $p.Params.schema "faq" -}}
+{{- $qs := slice -}}
+{{- range site.Data.faq.categories -}}
+{{- range .items -}}
+{{- $answer := .a | markdownify | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $qs = $qs | append (dict "@type" "Question" "name" .q "url" (printf "%s#%s" $p.Permalink .id) "acceptedAnswer" (dict "@type" "Answer" "text" $answer)) -}}
+{{- end -}}
+{{- end -}}
+{{- $s.SetInMap "page" "@type" (slice "WebPage" "FAQPage") -}}
+{{- $s.SetInMap "page" "mainEntity" $qs -}}
+{{- end -}}
+
+{{- $graph = $graph | append ($s.Get "page") -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

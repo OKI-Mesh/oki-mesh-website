@@ -1,9 +1,18 @@
 {{ define "main" }}
-<section class="page">
-  <div class="wrap nf">
-    <div class="code">404</div>
-    <p>This node is off the air. The page you're looking for isn't on the mesh.</p>
-    <a class="btn btn-ghost" href="{{ "/" | relURL }}">← Back to home</a>
+<section class="relative min-h-[60vh] flex items-center py-[clamp(46px,7vw,78px)] overflow-x-clip">
+  <div class="wrap">
+    <p class="font-mono text-xs text-signal tracking-[0.18em] mb-5">ERROR 404 // NO SIGNAL</p>
+    <h1 class="text-[clamp(2.6rem,6.2vw,5rem)] font-bold leading-[0.96] tracking-tight mb-6">
+      This node is
+      <span class="block text-signal">off the air.</span>
+    </h1>
+    <p class="text-muted text-lg max-w-[52ch] mb-8">The page you're looking for isn't on the mesh. It may have moved, or the link may be mistyped. Try one of these instead.</p>
+    <div class="flex flex-wrap border border-border w-fit">
+      <a href="{{ "/" | relURL }}" class="btn btn-primary">BACK TO HOME →</a>
+      <a href="{{ "getting-started/" | relURL }}" class="btn btn-secondary">GET STARTED</a>
+      <a href="{{ "faq/" | relURL }}" class="btn btn-secondary">FAQ</a>
+    </div>
+    <p class="font-mono text-xs text-faint mt-6">Still lost? Ask in <a href="https://discord.okimesh.org" target="_blank" rel="noopener" class="text-signal hover:text-text">the OKI Mesh Discord</a>.</p>
   </div>
 </section>
 {{ end }}

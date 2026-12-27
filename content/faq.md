@@ -1,7 +1,9 @@
 ---
 title: "Questions, answered"
+seoTitle: "MeshCore FAQ for Ohio, Kentucky & Indiana · OKI Mesh"
 eyebrow: "FAQ"
-description: "Answers to the most common questions about OKI Mesh: what it is, how to get on the air, privacy, repeaters and hosting, and the community."
+schema: "faq"
+description: "Answers about OKI Mesh, the MeshCore network for Ohio, Kentucky and Indiana: what it is, getting on the air, privacy, repeaters, hosting and the community."
 ---
 
 Everything people ask us about OKI Mesh, in one place. Search, filter by topic, or start
